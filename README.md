@@ -33,12 +33,29 @@ Ensure your gltf/glb file contains _instances_ of your mesh, and not actual copi
 
 Then just import in Godot.
 
-### Blender use
+A [demo `.glb`](/demo/gpu_instances.glb) is included.
 
-Export it with these options:
+### Blender guidelines (optional)
+
+Export your model as glTF2.0 with these options:
 
 - Data -> Scene Graph -> GPU Instancing
 - Data -> Scene Graph -> Geometry Nodes Instances
 - Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
 
 In Geometry Nodes or Modifiers, always switch off "realize instances".
+
+## Screenshots
+
+<details>
+<summary>View</summary>
+
+![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static-body-importer.png)
+
+![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static-body-tree.png)
+
+![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid-body-importer.png)
+
+![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid-body-tree.png)
+
+</details>
