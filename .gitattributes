@@ -5,3 +5,8 @@
 *.webp filter=lfs diff=lfs merge=lfs -text
 *.blend filter=lfs diff=lfs merge=lfs -text
 *.glb filter=lfs diff=lfs merge=lfs -text
+
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/assets/** export-ignore
