@@ -16,8 +16,8 @@ Author your 3D models, then avoid having to spawn and re-author from code.
 
 - Physics-ready
   - Option to spawn a single physics node or per-instance nodes:
-    - Single StaticBody3D - becomes a cheaper StaticCompoundShape
-    - Multiple RigidBody3Ds - facilitate per-instance physics
+    - Single `StaticBody3D` - becomes a cheaper StaticCompoundShape
+    - Multiple `RigidBody3D`s - facilitates per-instance physics
 
 - Support for custom attributes
   - Per-vertex and per-instance `COLOR` and `CUSTOM_0`
