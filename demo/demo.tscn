@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d4ftwxo7khv2v"]
+
+[ext_resource type="PackedScene" uid="uid://cehv40vcdsyn2" path="res://demo/gpu_instances.glb" id="1_d6po2"]
+
+[node name="Node3D" type="Node3D" unique_id=180382191]
+
+[node name="gpu_instances" parent="." unique_id=1397161542 instance=ExtResource("1_d6po2")]
+
+[editable path="gpu_instances"]
