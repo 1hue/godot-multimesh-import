@@ -6,9 +6,9 @@ Homemade `EXT_mesh_gpu_instancing` (GPU Instancing).
 
 ## What is this and why
 
-3D models/assets often contain many repeating meshes. Tree leaves, grass, railings, streetlights. This addon allows the Godot Importer to handle it correctly.
+3D models/assets often contain many repeating meshes. Tree leaves, grass, foliage, railings, streetlights. This addon allows the Godot Importer to handle it correctly.
 
-Author your 3D models, then avoid having to spawn and re-author from code.
+3D work should be authored, not coded.
 
 ## Features
 
