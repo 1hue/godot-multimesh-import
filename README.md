@@ -1,6 +1,6 @@
 # Godot MultiMesh Import
 
-Import mesh instances in glTF as `MultiMeshInstance3D`.
+Import `MultiMeshInstance3D` nodes directly from glTF/GLB files.
 
 Basically homemade `EXT_mesh_gpu_instancing`.
 
