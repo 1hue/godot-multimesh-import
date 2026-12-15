@@ -2,7 +2,7 @@
 
 The missing `MultiMeshInstance3D` support for Godot's glTF importer.
 
-Homemade `EXT_mesh_gpu_instancing` (GPU Instancing).
+Homemade [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) (GPU Instancing).
 
 ## What is this and why
 
