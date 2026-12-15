@@ -15,6 +15,7 @@ const COMPONENT_COUNTS: Dictionary[GLTFAccessor.GLTFAccessorType, int] = {
 }
 
 static var detected_attribute_names := PackedStringArray()
+static var last_imported_stem := ""
 
 
 func _get_supported_extensions() -> PackedStringArray:
@@ -43,7 +44,12 @@ func _generate_scene_node(state: GLTFState, gltf_node: GLTFNode, scene_parent: N
 	if not accessors:
 		return null
 
-	var importer_mesh: ImporterMesh = state.get_meshes()[gltf_node.mesh].mesh
+	var gltf_mesh: GLTFMesh = state.get_meshes()[gltf_node.mesh]
+	var importer_mesh := gltf_mesh.mesh
+
+	if gltf_mesh.has_meta(&"extras"):
+		importer_mesh.set_meta(&"extras", gltf_mesh.get_meta(&"extras"))
+
 	var multimesh_instance := MultiMeshInstance3D.new()
 	multimesh_instance.multimesh = create_multimesh(state, accessors, importer_mesh)
 	multimesh_instance.set_meta(&"importer_mesh", importer_mesh)
@@ -127,13 +133,17 @@ func read_bytes(state: GLTFState, accessor: GLTFAccessor) -> PackedByteArray:
 
 
 func _import_post(state: GLTFState, root: Node) -> Error:
+	last_imported_stem = state.base_path.path_join(state.filename)
+
+	var gltf_materials := state.get_materials()
+
 	for multimesh_instance: MultiMeshInstance3D in root.find_children("*", "MultiMeshInstance3D", true, false):
 		var parent := multimesh_instance.get_parent() as ImporterMeshInstance3D
 
 		if not parent or parent == root or parent.get_child_count() != 1:
 			continue
 
-		if not is_same_mesh(parent.mesh, multimesh_instance.get_meta(&"importer_mesh")):
+		if not is_same_mesh(parent.mesh, multimesh_instance.get_meta(&"importer_mesh"), gltf_materials):
 			continue
 
 		multimesh_instance.owner = null
@@ -144,33 +154,59 @@ func _import_post(state: GLTFState, root: Node) -> Error:
 		parent.replace_by(multimesh_instance)
 		parent.free()
 
-	share_regular_meshes(root)
+	find_shared_meshes(root, gltf_materials)
 
 	return OK
 
 
-func share_regular_meshes(root: Node) -> void:
-	var regular_meshes := root.find_children("*", "ImporterMeshInstance3D", true, false).map(
+func find_shared_meshes(root: Node, gltf_materials: Array[Material]) -> void:
+	var known_meshes := root.find_children("*", "ImporterMeshInstance3D", true, false).map(
 			func(mesh_instance: ImporterMeshInstance3D): return mesh_instance.mesh)
 
 	for multimesh_instance: MultiMeshInstance3D in root.find_children("*", "MultiMeshInstance3D", true, false):
 		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
+		var known_index := known_meshes.find_custom(is_same_mesh.bind(importer_mesh, gltf_materials))
 
-		for regular_mesh: ImporterMesh in regular_meshes:
-			if is_same_mesh(regular_mesh, importer_mesh):
-				multimesh_instance.set_meta(&"importer_mesh", regular_mesh)
-				break
+		if known_index == -1:
+			known_meshes.append(importer_mesh)
+			continue
+
+		multimesh_instance.set_meta(&"shared_mesh", known_meshes[known_index])
 
 
-func is_same_mesh(mesh: ImporterMesh, other_mesh: ImporterMesh) -> bool:
-	if mesh.get_surface_count() != other_mesh.get_surface_count():
+func is_same_mesh(mesh: ImporterMesh, other_mesh: ImporterMesh, gltf_materials: Array[Material]) -> bool:
+	if mesh == other_mesh:
+		return true
+
+	var blend_shape_names := range(mesh.get_blend_shape_count()).map(mesh.get_blend_shape_name)
+	var other_blend_shape_names := range(other_mesh.get_blend_shape_count()).map(other_mesh.get_blend_shape_name)
+
+	var is_same_surface_count := mesh.get_surface_count() == other_mesh.get_surface_count()
+	var is_same_blend_shapes := blend_shape_names == other_blend_shape_names
+	var is_same_extras: bool = mesh.get_meta(&"extras", {}) == other_mesh.get_meta(&"extras", {})
+
+	if not is_same_surface_count or not is_same_blend_shapes or not is_same_extras:
 		return false
 
-	for surface in mesh.get_surface_count():
-		var is_same_geometry := mesh.get_surface_arrays(surface) == other_mesh.get_surface_arrays(surface)
-		var is_same_material := mesh.get_surface_material(surface) == other_mesh.get_surface_material(surface)
+	return range(mesh.get_surface_count()).all(is_same_surface.bind(mesh, other_mesh, gltf_materials))
 
-		if not is_same_geometry or not is_same_material:
+
+func is_same_surface(surface: int, mesh: ImporterMesh, other_mesh: ImporterMesh, gltf_materials: Array[Material]) -> bool:
+	var material := mesh.get_surface_material(surface)
+	var other_material := other_mesh.get_surface_material(surface)
+	var are_default_materials := material not in gltf_materials and other_material not in gltf_materials
+
+	var is_same_primitive_type := mesh.get_surface_primitive_type(surface) == other_mesh.get_surface_primitive_type(surface)
+	var is_same_format := mesh.get_surface_format(surface) == other_mesh.get_surface_format(surface)
+	var is_same_material := material == other_material or are_default_materials
+
+	if not is_same_primitive_type or not is_same_format or not is_same_material:
+		return false
+
+	for blend_shape in mesh.get_blend_shape_count():
+		var blend_shape_arrays := mesh.get_surface_blend_shape_arrays(surface, blend_shape)
+
+		if blend_shape_arrays != other_mesh.get_surface_blend_shape_arrays(surface, blend_shape):
 			return false
 
-	return true
+	return mesh.get_surface_arrays(surface) == other_mesh.get_surface_arrays(surface)

@@ -12,6 +12,13 @@ const PRIMITIVE_SHAPE_TYPES: Array[ShapeType] = [ShapeType.BOX, ShapeType.SPHERE
 const DISTANCE_HINT = "0.0,4096.0,0.01,or_greater,suffix:m"
 const UPDATE_ON_CHANGE = PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_UPDATE_ALL_IF_MODIFIED
 const LOD_NORMAL_MERGE_ANGLE = 20.0
+const DEFAULT_COLOR_ATTR = "_COLOR_0"
+const DEFAULT_CUSTOM_DATA_ATTR = "_CUSTOM_0"
+const SCENE_EXTENSIONS: PackedStringArray = ["glb", "gltf"]
+
+
+func _get_import_options(path: String) -> void:
+	add_import_option(&"multimesh/deduplicate_meshes", true)
 
 
 func _get_internal_import_options(category: int) -> void:
@@ -26,12 +33,15 @@ func _get_internal_import_options(category: int) -> void:
 	add_import_option_advanced(TYPE_INT, "mesh_instance/visibility_range_fade_mode", GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED, PROPERTY_HINT_ENUM, "Disabled,Self,Dependencies")
 	add_import_option_advanced(TYPE_INT, "mesh_instance/cast_shadow", GeometryInstance3D.SHADOW_CASTING_SETTING_ON, PROPERTY_HINT_ENUM, "Off,On,Double-Sided,Shadows Only")
 
-	var attribute_names := GPUInstancingGLTFExtension.detected_attribute_names
-	var attribute_hint := PROPERTY_HINT_ENUM_SUGGESTION if attribute_names else PROPERTY_HINT_PLACEHOLDER_TEXT
+	var attr_names := GPUInstancingGLTFExtension.detected_attribute_names
+	var attr_hint := PROPERTY_HINT_ENUM_SUGGESTION if attr_names else PROPERTY_HINT_PLACEHOLDER_TEXT
+	var color_attr := DEFAULT_COLOR_ATTR if DEFAULT_COLOR_ATTR in attr_names else ""
+	var custom_data_attr := DEFAULT_CUSTOM_DATA_ATTR if DEFAULT_CUSTOM_DATA_ATTR in attr_names else ""
 
+	add_import_option_advanced(TYPE_OBJECT, "multimesh_instance/mesh_override", null, PROPERTY_HINT_RESOURCE_TYPE, "Mesh")
 	add_import_option_advanced(TYPE_INT, "multimesh_instance/physics_interpolation_quality", MultiMesh.INTERP_QUALITY_FAST, PROPERTY_HINT_ENUM, "Fast,High")
-	add_import_option_advanced(TYPE_STRING, "multimesh_instance/color_attribute", "", attribute_hint, ",".join(attribute_names) if attribute_names else "_COLOR_0")
-	add_import_option_advanced(TYPE_STRING, "multimesh_instance/custom_data_attribute", "", attribute_hint, ",".join(attribute_names) if attribute_names else "_CUSTOM_0")
+	add_import_option_advanced(TYPE_STRING, "multimesh_instance/color_attribute", color_attr, attr_hint, ",".join(attr_names) if attr_names else DEFAULT_COLOR_ATTR)
+	add_import_option_advanced(TYPE_STRING, "multimesh_instance/custom_data_attribute", custom_data_attr, attr_hint, ",".join(attr_names) if attr_names else DEFAULT_CUSTOM_DATA_ATTR)
 
 	add_import_option_advanced(TYPE_BOOL, "generate/physics", false, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
 	add_import_option_advanced(TYPE_BOOL, "physics/per_instance", false)
@@ -89,6 +99,12 @@ func _internal_process(category: int, base_node: Node, node: Node, resource: Res
 	multimesh_instance.cast_shadow = get_option_value(&"mesh_instance/cast_shadow")
 	multimesh_instance.multimesh.physics_interpolation_quality = get_option_value(&"multimesh_instance/physics_interpolation_quality")
 
+	var mesh_override: Mesh = get_option_value(&"multimesh_instance/mesh_override")
+
+	if mesh_override:
+		multimesh_instance.multimesh.mesh = mesh_override
+		multimesh_instance.remove_meta(&"importer_mesh")
+
 	var attributes: Dictionary = multimesh_instance.get_meta(&"instance_attributes", {})
 	var colors := find_attribute(attributes, get_option_value(&"multimesh_instance/color_attribute"), multimesh_instance)
 	var custom_data := find_attribute(attributes, get_option_value(&"multimesh_instance/custom_data_attribute"), multimesh_instance)
@@ -101,6 +117,16 @@ func _internal_process(category: int, base_node: Node, node: Node, resource: Res
 
 
 func _pre_process(scene: Node) -> void:
+	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
+		if not multimesh_instance.has_meta(&"shared_mesh"):
+			continue
+
+		var shared_mesh: ImporterMesh = multimesh_instance.get_meta(&"shared_mesh")
+		multimesh_instance.remove_meta(&"shared_mesh")
+
+		if get_option_value(&"multimesh/deduplicate_meshes"):
+			multimesh_instance.set_meta(&"importer_mesh", shared_mesh)
+
 	if not get_option_value(&"meshes/generate_lods"):
 		return
 
@@ -108,9 +134,9 @@ func _pre_process(scene: Node) -> void:
 			func(mesh_instance: ImporterMeshInstance3D): return mesh_instance.mesh)
 
 	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
-		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh", null)
+		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
 
-		if not importer_mesh or importer_mesh in meshes_with_lods:
+		if importer_mesh in meshes_with_lods:
 			continue
 
 		importer_mesh.generate_lods(LOD_NORMAL_MERGE_ANGLE, 0.0, [])
@@ -118,23 +144,61 @@ func _pre_process(scene: Node) -> void:
 
 
 func _post_process(scene: Node) -> void:
-	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
-		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh", null)
+	clear_cached_multimeshes(scene)
 
-		if not importer_mesh:
+	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
+		if not multimesh_instance.has_meta(&"importer_mesh"):
 			continue
 
-		multimesh_instance.multimesh.mesh = importer_mesh.get_mesh()
+		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
+		var mesh := importer_mesh.get_mesh()
+
+		if importer_mesh.has_meta(&"extras"):
+			mesh.set_meta(&"extras", importer_mesh.get_meta(&"extras"))
+
+		multimesh_instance.multimesh.mesh = mesh
 		multimesh_instance.remove_meta(&"importer_mesh")
 
 
-func find_attribute(attributes: Dictionary, attribute_name: String, multimesh_instance: MultiMeshInstance3D) -> PackedFloat32Array:
-	if attribute_name.is_empty() or attributes.has(attribute_name):
-		return attributes.get(attribute_name, PackedFloat32Array())
+# NOTE: Workaround for "Instance count must be 0" errors when reimporting and an open scene has those multimeshes
+# Editor reloads stale MultiMeshes. Remove once MultiMesh resets its own state (engine fix).
+func clear_cached_multimeshes(scene: Node) -> void:
+	var stem := GPUInstancingGLTFExtension.last_imported_stem
+	GPUInstancingGLTFExtension.last_imported_stem = ""
 
-	push_warning("No instance attribute %s on %s" % [attribute_name, multimesh_instance.name])
+	var is_this_import := not stem.is_empty() and scene.name == stem.get_file()
 
-	return PackedFloat32Array()
+	if not Engine.is_editor_hint() or not is_this_import:
+		return
+
+	for extension in SCENE_EXTENSIONS:
+		var source_path := "%s.%s" % [stem, extension]
+
+		if not ResourceLoader.has_cached(source_path):
+			continue
+
+		var cached_scene := ResourceLoader.get_cached_ref(source_path) as PackedScene
+
+		if not cached_scene:
+			continue
+
+		var state := cached_scene.get_state()
+
+		for node in state.get_node_count():
+			for property in state.get_node_property_count(node):
+				var value: Variant = state.get_node_property_value(node, property)
+
+				if value is MultiMesh:
+					value.instance_count = 0
+
+
+func find_attribute(attributes: Dictionary, attr_name: String, multimesh_instance: MultiMeshInstance3D) -> PackedFloat32Array:
+	var is_chosen := attr_name not in ["", DEFAULT_COLOR_ATTR, DEFAULT_CUSTOM_DATA_ATTR]
+
+	if is_chosen and not attributes.has(attr_name):
+		push_warning("No instance attribute %s on %s" % [attr_name, multimesh_instance.name])
+
+	return attributes.get(attr_name, PackedFloat32Array())
 
 
 func fill_instance_data(multimesh: MultiMesh, colors: PackedFloat32Array, custom_data: PackedFloat32Array) -> void:
