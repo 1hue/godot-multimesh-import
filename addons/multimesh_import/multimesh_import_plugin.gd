@@ -34,6 +34,7 @@ func _get_internal_import_options(category: int) -> void:
 	add_import_option_advanced(TYPE_STRING, "multimesh_instance/custom_data_attribute", "", attribute_hint, ",".join(attribute_names) if attribute_names else "_CUSTOM_0")
 
 	add_import_option_advanced(TYPE_BOOL, "generate/physics", false, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
+	add_import_option_advanced(TYPE_BOOL, "physics/per_instance", false)
 	add_import_option_advanced(TYPE_INT, "physics/body_type", BodyType.STATIC, PROPERTY_HINT_ENUM, "StaticBody3D,RigidBody3D,Area3D")
 	add_import_option_advanced(TYPE_INT, "physics/shape_type", ShapeType.AUTOMATIC, PROPERTY_HINT_ENUM, "Single Convex,Trimesh,Box,Sphere,Cylinder,Capsule,Automatic", UPDATE_ON_CHANGE)
 	add_import_option_advanced(TYPE_OBJECT, "physics/physics_material_override", null, PROPERTY_HINT_RESOURCE_TYPE, "PhysicsMaterial")
@@ -168,61 +169,87 @@ func to_color(values: PackedFloat32Array, instance: int, instance_count: int, co
 
 
 func add_collision(multimesh_instance: MultiMeshInstance3D, base_node: Node) -> void:
-	var body := create_body(multimesh_instance, base_node)
-	body.collision_layer = get_option_value(&"physics/layer")
-	body.collision_mask = get_option_value(&"physics/mask")
-
+	var body_type: BodyType = get_option_value(&"physics/body_type")
 	var shape_type: ShapeType = get_option_value(&"physics/shape_type")
 
 	if shape_type == ShapeType.AUTOMATIC:
-		shape_type = ShapeType.SINGLE_CONVEX if body is RigidBody3D else ShapeType.TRIMESH
+		shape_type = ShapeType.SINGLE_CONVEX if body_type == BodyType.RIGID else ShapeType.TRIMESH
 
-	var shape := create_shape(shape_type, multimesh_instance.multimesh.mesh)
+	var multimesh := multimesh_instance.multimesh
+	var shape := create_shape(shape_type, multimesh.mesh)
 	var shape_transform := Transform3D.IDENTITY
 
 	if shape_type in PRIMITIVE_SHAPE_TYPES:
 		var rotation: Vector3 = get_option_value(&"primitive/rotation")
 		shape_transform = Transform3D(Basis.from_euler(rotation * PI / 180.0), get_option_value(&"primitive/position"))
 
-	var multimesh := multimesh_instance.multimesh
+	if get_option_value(&"physics/per_instance"):
+		for instance in multimesh.instance_count:
+			var instance_transform := multimesh.get_instance_transform(instance)
+			var instance_scale := Transform3D(Basis.from_scale(instance_transform.basis.get_scale()))
+
+			var body := create_body(body_type)
+			body.transform = instance_transform.orthonormalized()
+			multimesh_instance.add_child(body, true)
+			body.owner = base_node
+			add_collision_shape(body, shape, instance_scale * shape_transform, base_node)
+
+		return
+
+	var body := create_body(body_type)
+
+	if body is RigidBody3D:
+		wrap_in_body(multimesh_instance, body, base_node)
+	else:
+		multimesh_instance.add_child(body, true)
+		body.owner = base_node
 
 	for instance in multimesh.instance_count:
-		var collision_shape := CollisionShape3D.new()
-		collision_shape.shape = shape
-		collision_shape.transform = multimesh.get_instance_transform(instance) * shape_transform
-		body.add_child(collision_shape, true)
-		collision_shape.owner = base_node
+		add_collision_shape(body, shape, multimesh.get_instance_transform(instance) * shape_transform, base_node)
 
 
-func create_body(multimesh_instance: MultiMeshInstance3D, base_node: Node) -> CollisionObject3D:
+func create_body(body_type: BodyType) -> CollisionObject3D:
 	var material: PhysicsMaterial = get_option_value(&"physics/physics_material_override")
+	var body: CollisionObject3D
 
-	match get_option_value(&"physics/body_type"):
+	match body_type:
 		BodyType.RIGID:
 			var rigid_body := RigidBody3D.new()
-			rigid_body.name = multimesh_instance.name
 			rigid_body.physics_material_override = material
-			multimesh_instance.replace_by(rigid_body)
-			rigid_body.transform = multimesh_instance.transform
-			rigid_body.owner = base_node
-
-			multimesh_instance.transform = Transform3D.IDENTITY
-			multimesh_instance.owner = null
-			rigid_body.add_child(multimesh_instance, true)
-			multimesh_instance.owner = base_node
-			return rigid_body
+			body = rigid_body
 
 		BodyType.AREA:
-			var area := Area3D.new()
-			multimesh_instance.add_child(area, true)
-			area.owner = base_node
-			return area
+			body = Area3D.new()
 
-	var static_body := StaticBody3D.new()
-	static_body.physics_material_override = material
-	multimesh_instance.add_child(static_body, true)
-	static_body.owner = base_node
-	return static_body
+		_:
+			var static_body := StaticBody3D.new()
+			static_body.physics_material_override = material
+			body = static_body
+
+	body.collision_layer = get_option_value(&"physics/layer")
+	body.collision_mask = get_option_value(&"physics/mask")
+
+	return body
+
+
+func wrap_in_body(multimesh_instance: MultiMeshInstance3D, body: CollisionObject3D, base_node: Node) -> void:
+	body.name = multimesh_instance.name
+	multimesh_instance.replace_by(body)
+	body.transform = multimesh_instance.transform
+	body.owner = base_node
+
+	multimesh_instance.transform = Transform3D.IDENTITY
+	multimesh_instance.owner = null
+	body.add_child(multimesh_instance, true)
+	multimesh_instance.owner = base_node
+
+
+func add_collision_shape(body: CollisionObject3D, shape: Shape3D, transform: Transform3D, base_node: Node) -> void:
+	var collision_shape := CollisionShape3D.new()
+	collision_shape.shape = shape
+	collision_shape.transform = transform
+	body.add_child(collision_shape, true)
+	collision_shape.owner = base_node
 
 
 func create_shape(shape_type: ShapeType, mesh: Mesh) -> Shape3D:
