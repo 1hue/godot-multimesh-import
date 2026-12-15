@@ -1,9 +1,84 @@
 [gd_scene format=3 uid="uid://d4ftwxo7khv2v"]
 
-[ext_resource type="PackedScene" uid="uid://cehv40vcdsyn2" path="res://demo/gpu_instances.glb" id="1_d6po2"]
+[ext_resource type="PackedScene" uid="uid://cehv40vcdsyn2" path="res://demo/models/gpu_instances.glb" id="1_d6po2"]
+[ext_resource type="PackedScene" uid="uid://cpx05hq44cmsv" path="res://demo/models/point_grid.glb" id="2_ytiva"]
+[ext_resource type="Texture2D" uid="uid://dhost7ox3if6v" path="res://demo/textures/texture_06.png" id="3_dar0o"]
+[ext_resource type="Script" uid="uid://jt62rx4c37bn" path="res://demo/fps_counter.gd" id="4_u10mr"]
+[ext_resource type="PackedScene" uid="uid://r1w7t7yvxju7" path="res://demo/camera_rig.tscn" id="5_onu7k"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1s6j"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_onvmd"]
+sky_material = SubResource("ProceduralSkyMaterial_s1s6j")
+
+[sub_resource type="Environment" id="Environment_oeqrt"]
+background_mode = 2
+sky = SubResource("Sky_onvmd")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5lb4"]
+albedo_texture = ExtResource("3_dar0o")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_24tuu"]
+size = Vector2(1000, 1000)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_xcefu"]
 
 [node name="Node3D" type="Node3D" unique_id=180382191]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2099221143]
+environment = SubResource("Environment_oeqrt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=848212975]
+transform = Transform3D(-0.8660254, -0.25000003, 0.43301275, 0, 0.8660254, 0.5, -0.50000006, 0.4330127, -0.75, 0, 0, 0)
+shadow_enabled = true
+
 [node name="gpu_instances" parent="." unique_id=1397161542 instance=ExtResource("1_d6po2")]
 
-[editable path="gpu_instances"]
+[node name="point_grid" parent="." unique_id=1837261548 instance=ExtResource("2_ytiva")]
+
+[node name="PointsColor" parent="point_grid" index="1" unique_id=239061578]
+instance_shader_parameters/use_vertex_color = true
+
+[node name="PointsCustom0" parent="point_grid" index="2" unique_id=421028553]
+instance_shader_parameters/custom_data_eyes = true
+instance_shader_parameters/use_vertex_color = false
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1187023126]
+material_override = SubResource("StandardMaterial3D_j5lb4")
+mesh = SubResource("PlaneMesh_24tuu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Plane" unique_id=338542705]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane/StaticBody3D" unique_id=273980313]
+shape = SubResource("WorldBoundaryShape3D_xcefu")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=76961978]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1201296440]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="FpsCounter" type="Label" parent="UI/MarginContainer" unique_id=1933124203]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 10
+text = "0 FPS
+0 low"
+horizontal_alignment = 2
+script = ExtResource("4_u10mr")
+
+[node name="CameraRig" parent="." unique_id=574430712 instance=ExtResource("5_onu7k")]
+
+[editable path="point_grid"]

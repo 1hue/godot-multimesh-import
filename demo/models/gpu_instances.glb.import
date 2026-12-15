@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cehv40vcdsyn2"
-path="res://.godot/imported/gpu_instances.glb-74938b89e6f129f0835afc304e8e6de2.scn"
+path="res://.godot/imported/gpu_instances.glb-eac2228af21dcaa112aaa76c8532fe09.scn"
 
 [deps]
 
-source_file="res://demo/gpu_instances.glb"
-dest_files=["res://.godot/imported/gpu_instances.glb-74938b89e6f129f0835afc304e8e6de2.scn"]
+source_file="res://demo/models/gpu_instances.glb"
+dest_files=["res://.godot/imported/gpu_instances.glb-eac2228af21dcaa112aaa76c8532fe09.scn"]
 
 [params]
 
@@ -52,6 +52,7 @@ _subresources={
 }
 }
 }
+multimesh/deduplicate_meshes=true
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

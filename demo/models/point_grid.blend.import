@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b3mktf02758cj"
-path="res://.godot/imported/gpu_instances.blend-7dc5d056a197d8bc60ab9670995b8501.scn"
+uid="uid://ceme3aqnaor7i"
+path="res://.godot/imported/point_grid.blend-1e16c843f7126d1c86a962d0dc817ed5.scn"
 
 [deps]
 
-source_file="res://demo/gpu_instances.blend"
-dest_files=["res://.godot/imported/gpu_instances.blend-7dc5d056a197d8bc60ab9670995b8501.scn"]
+source_file="res://demo/models/point_grid.blend"
+dest_files=["res://.godot/imported/point_grid.blend-1e16c843f7126d1c86a962d0dc817ed5.scn"]
 
 [params]
 
@@ -41,6 +41,7 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
+multimesh/deduplicate_meshes=true
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true
