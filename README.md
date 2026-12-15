@@ -1,8 +1,8 @@
 # MultiMesh Import
 
-Get instanced glTF meshes directly as `MultiMeshInstance3D`.
+The missing `MultiMeshInstance3D` support for Godot's glTF importer.
 
-Homemade `EXT_mesh_gpu_instancing` support for Godot (GPU Instancing).
+Homemade `EXT_mesh_gpu_instancing` (GPU Instancing).
 
 ## What is this and why
 
@@ -33,7 +33,7 @@ Ensure your gltf/glb file contains _instances_ of your mesh, and not actual copi
 
 Then just import in Godot.
 
-A [demo `.glb`](/demo/gpu_instances.glb) is included.
+[Demo `.glb`](/demo/gpu_instances.glb) is included.
 
 ### Blender guidelines (optional)
 
