@@ -2,7 +2,7 @@
 
 Get instanced glTF meshes directly as `MultiMeshInstance3D`.
 
-Homemade `EXT_mesh_gpu_instancing` support for Godot ("GPU Instancing").
+Homemade `EXT_mesh_gpu_instancing` support for Godot (GPU Instancing).
 
 ## What is this and why
 
@@ -50,12 +50,12 @@ In Geometry Nodes or Modifiers, always switch off "realize instances".
 <details>
 <summary>View</summary>
 
-![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static-body-importer.png)
+![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static_body_importer.png)
 
-![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static-body-tree.png)
+![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static_body_tree.png)
 
-![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid-body-importer.png)
+![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid_body_importer.png)
 
-![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid-body-tree.png)
+![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid_body_tree.png)
 
 </details>
