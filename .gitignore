@@ -1,6 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+/dist
 
 blender_assets.cats.txt
 *.blend1

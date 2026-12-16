@@ -9,3 +9,4 @@
 /.github/** export-ignore
 /README.md export-ignore
 /assets export-ignore
+export_* export-ignore
