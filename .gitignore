@@ -2,6 +2,7 @@
 .godot/
 /android/
 /dist
+*.depren
 
 blender_assets.cats.txt
 *.blend1
