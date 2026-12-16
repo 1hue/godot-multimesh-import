@@ -12,6 +12,7 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1s6j"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.2, 0.20392157, 0.22352941, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
 [sub_resource type="Sky" id="Sky_onvmd"]
@@ -46,10 +47,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.5519, 0, -44.630432)
 
 [node name="point_grid" parent="." unique_id=1837261548 instance=ExtResource("2_ytiva")]
 
-[node name="PointsColor" parent="point_grid" index="1" unique_id=1085045990]
+[node name="PointsColor" parent="point_grid" index="1" unique_id=177365183]
 instance_shader_parameters/use_vertex_color = true
 
-[node name="PointsCustom0" parent="point_grid" index="2" unique_id=1966030657]
+[node name="PointsCustom0" parent="point_grid" index="2" unique_id=1627626910]
 instance_shader_parameters/custom_data_eyes = true
 instance_shader_parameters/use_vertex_color = false
 
@@ -85,5 +86,6 @@ text = "No Multimesh"
 [connection signal="next_pressed" from="UI" to="CameraRig" method="cycle_target" binds= [1]]
 [connection signal="play_toggled" from="UI" to="CameraRig" method="set_auto_rotate"]
 [connection signal="previous_pressed" from="UI" to="CameraRig" method="cycle_target" binds= [-1]]
+[connection signal="wireframe_toggled" from="UI" to="." method="show_wireframes"]
 
 [editable path="point_grid"]

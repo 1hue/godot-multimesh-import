@@ -6,12 +6,19 @@
 [ext_resource type="Texture2D" uid="uid://ba4bvaikwa1cc" path="res://demo/icons/page_next.svg" id="4_m2xvh"]
 [ext_resource type="Texture2D" uid="uid://cg7nc7vqamgtv" path="res://demo/icons/play.svg" id="5_t9fj3"]
 [ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://demo/icons/pause.svg" id="6_p4w7z"]
+[ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://demo/icons/box_mesh.svg" id="7_c5m8w"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_r5d3n"]
 action = &"toggle_debug"
 
 [sub_resource type="Shortcut" id="Shortcut_k7p2c"]
 events = [SubResource("InputEventAction_r5d3n")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_h8v3p"]
+action = &"toggle_wireframe"
+
+[sub_resource type="Shortcut" id="Shortcut_m5t9q"]
+events = [SubResource("InputEventAction_h8v3p")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_b6m1t"]
 action = &"ui_left"
@@ -97,6 +104,19 @@ focus_mode = 3
 toggle_mode = true
 shortcut = SubResource("Shortcut_k7p2c")
 text = "Debug"
+expand_icon = true
+
+[node name="ButtonWireframe" type="Button" parent="Margin/BoxContainer" unique_id=1348276951]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Wireframe"
+focus_mode = 3
+accessibility_name = "Wireframe"
+toggle_mode = true
+shortcut = SubResource("Shortcut_m5t9q")
+icon = ExtResource("7_c5m8w")
+icon_alignment = 1
 expand_icon = true
 
 [node name="ButtonPrev" type="Button" parent="Margin/BoxContainer" unique_id=1615407478]

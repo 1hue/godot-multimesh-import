@@ -1,6 +1,7 @@
 extends Node3D
 
 const MultiMeshLabel = preload("res://demo/multimesh_label.tscn")
+const WireframeMaterial = preload("res://demo/materials/wireframe.tres")
 
 @onready var camera_rig: CameraRig = $CameraRig
 
@@ -20,3 +21,8 @@ func _ready() -> void:
 		add_child(label, true)
 
 		label.global_position += multimesh_instance.global_position
+
+
+func show_wireframes(enabled: bool) -> void:
+	for multimesh_instance: MultiMeshInstance3D in find_children("*", "MultiMeshInstance3D", true, false):
+		multimesh_instance.material_override = WireframeMaterial if enabled else null
