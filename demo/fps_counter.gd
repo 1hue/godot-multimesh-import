@@ -14,6 +14,8 @@ var averages: Array[float] = []
 var frames := 0
 var second_start_usec := Time.get_ticks_usec()
 
+@onready var template: String = text
+
 
 func _process(_delta: float) -> void:
 	if paused:
@@ -29,7 +31,7 @@ func _process(_delta: float) -> void:
 		averages.pop_front()
 	restart_second()
 
-	text = "%d FPS\n%d low" % [averages.back(), averages.min()]
+	text = template % [averages.back(), averages.min()]
 
 
 func restart_second() -> void:
