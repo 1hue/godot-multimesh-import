@@ -3,16 +3,16 @@ extends Node3D
 const MultiMeshLabel = preload("res://demo/multimesh_label.tscn")
 const WireframeMaterial = preload("res://demo/materials/wireframe.tres")
 
-@onready var camera_rig: CameraRig = $CameraRig
+@export var labels_enabled := true
 
 
 func _ready() -> void:
-	var bounds := AABB()
+	show_labels()
 
-	for visual_instance: VisualInstance3D in find_children("*", "VisualInstance3D", true, false):
-		bounds = bounds.merge(visual_instance.global_transform * visual_instance.get_aabb())
 
-	camera_rig.bounds = bounds
+func show_labels() -> void:
+	if not labels_enabled:
+		return
 
 	# Show label flat on the ground under each multimesh
 	for multimesh_instance: MultiMeshInstance3D in find_children("*", "MultiMeshInstance3D", true, false):

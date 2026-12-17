@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://d4ftwxo7khv2v"]
 
-[ext_resource type="PackedScene" uid="uid://cehv40vcdsyn2" path="res://demo/models/gpu_instances.glb" id="1_d6po2"]
 [ext_resource type="Script" uid="uid://buresd7qtyovb" path="res://demo/demo.gd" id="1_onvmd"]
 [ext_resource type="PackedScene" uid="uid://cpx05hq44cmsv" path="res://demo/models/point_grid.glb" id="2_ytiva"]
 [ext_resource type="Texture2D" uid="uid://dhost7ox3if6v" path="res://demo/textures/texture_06.png" id="3_dar0o"]
 [ext_resource type="PackedScene" uid="uid://dqridk2jbfvlv" path="res://demo/ui.tscn" id="4_u10mr"]
 [ext_resource type="PackedScene" uid="uid://r1w7t7yvxju7" path="res://demo/camera_rig.tscn" id="5_onu7k"]
 [ext_resource type="Script" uid="uid://dcni1514i4vek" path="res://demo/instance_labels.gd" id="6_q3v8k"]
-[ext_resource type="ArrayMesh" uid="uid://btydvpp0agbfj" path="res://demo/models/godot_ball.res" id="8_oeqrt"]
-[ext_resource type="PackedScene" uid="uid://bwe6adiaxwvn5" path="res://demo/multimesh_label.tscn" id="9_ykvhj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1s6j"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -25,7 +22,7 @@ glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5lb4"]
 albedo_texture = ExtResource("3_dar0o")
-uv1_scale = Vector3(10, 10, 10)
+uv1_scale = Vector3(4, 4, 4)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_24tuu"]
 size = Vector2(1000, 1000)
@@ -34,6 +31,7 @@ size = Vector2(1000, 1000)
 
 [node name="Node3D" type="Node3D" unique_id=180382191]
 script = ExtResource("1_onvmd")
+labels_enabled = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2099221143]
 environment = SubResource("Environment_oeqrt")
@@ -42,17 +40,15 @@ environment = SubResource("Environment_oeqrt")
 transform = Transform3D(-0.8660254, -0.25000003, 0.43301275, 0, 0.8660254, 0.5, -0.50000006, 0.4330127, -0.75, 0, 0, 0)
 shadow_enabled = true
 
-[node name="gpu_instances" parent="." unique_id=1397161542 instance=ExtResource("1_d6po2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.5519, 0, -44.630432)
-
 [node name="point_grid" parent="." unique_id=1837261548 instance=ExtResource("2_ytiva")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -225, 0, 225)
 
-[node name="PointsColor" parent="point_grid" index="1" unique_id=177365183]
+[node name="PointsColor" parent="point_grid" index="1" unique_id=741934701]
+instance_shader_parameters/custom_data_eyes = false
 instance_shader_parameters/use_vertex_color = true
 
-[node name="PointsCustom0" parent="point_grid" index="2" unique_id=1627626910]
+[node name="PointsCustom0" parent="point_grid" index="2" unique_id=470538514]
 instance_shader_parameters/custom_data_eyes = true
-instance_shader_parameters/use_vertex_color = false
 
 [node name="Plane" type="MeshInstance3D" parent="." unique_id=1187023126]
 material_override = SubResource("StandardMaterial3D_j5lb4")
@@ -70,17 +66,11 @@ script = ExtResource("6_q3v8k")
 
 [node name="UI" parent="." unique_id=1445664382 instance=ExtResource("4_u10mr")]
 
-[node name="CameraRig" parent="." unique_id=574430712 node_paths=PackedStringArray("targets") instance=ExtResource("5_onu7k")]
+[node name="CameraRig" parent="." unique_id=574430712 node_paths=PackedStringArray("targets", "bounds") instance=ExtResource("5_onu7k")]
 targets = [NodePath("../point_grid/Points"), NodePath("../point_grid/PointsColor"), NodePath("../point_grid/PointsCustom0"), NodePath("../point_grid/PointsTransform")]
+bounds = NodePath("../Plane")
 auto_return = false
-
-[node name="GodotBall" type="MeshInstance3D" parent="." unique_id=286459957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -275, 0, 25)
-mesh = ExtResource("8_oeqrt")
-
-[node name="MultiMeshLabel" parent="GodotBall" unique_id=925573774 instance=ExtResource("9_ykvhj")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.1, 6)
-text = "No Multimesh"
+camera_distance = 53.36
 
 [connection signal="debug_toggled" from="UI" to="InstanceLabels" method="set_visible"]
 [connection signal="next_pressed" from="UI" to="CameraRig" method="cycle_target" binds= [1]]

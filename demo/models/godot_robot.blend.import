@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b3mktf02758cj"
-path="res://.godot/imported/gpu_instances.blend-cf4d4d4e46cbe825c2dd8fb5f2da90a7.scn"
+uid="uid://dpbjdwyr3plu1"
+path="res://.godot/imported/godot_robot.blend-daf9830ddbc3bc88ff321127752855b2.scn"
 
 [deps]
 
-source_file="res://demo/models/gpu_instances.blend"
-dest_files=["res://.godot/imported/gpu_instances.blend-cf4d4d4e46cbe825c2dd8fb5f2da90a7.scn"]
+source_file="res://demo/models/godot_robot.blend"
+dest_files=["res://.godot/imported/godot_robot.blend-daf9830ddbc3bc88ff321127752855b2.scn"]
 
 [params]
 

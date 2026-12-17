@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://u63pecb2jrjf"
-path="res://.godot/imported/godot_ball.glb-d08c7e4f705f0d19a5aa39758edf385c.scn"
+uid="uid://buenma7hjtx6w"
+path="res://.godot/imported/godot_robot.glb-8cc9d19bfbdda220ce5aaac68504461c.scn"
 
 [deps]
 
-source_file="res://demo/models/godot_ball.glb"
-dest_files=["res://.godot/imported/godot_ball.glb-d08c7e4f705f0d19a5aa39758edf385c.scn"]
+source_file="res://demo/models/godot_robot.glb"
+dest_files=["res://.godot/imported/godot_robot.glb-8cc9d19bfbdda220ce5aaac68504461c.scn"]
 
 [params]
 
@@ -19,11 +19,11 @@ nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
-nodes/apply_root_scale=false
+nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
-nodes/use_name_suffixes=false
-nodes/use_node_type_suffixes=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
 meshes/create_shadow_meshes=true
@@ -42,40 +42,30 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"logo_base": {
+"Body": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://demo/materials/base.tres",
-"use_external/path": "uid://dklcnm71gfm7x"
+"use_external/fallback_path": "res://demo/materials/robot_body.tres",
+"use_external/path": "uid://br27ayn8kdnyx"
 },
-"logo_eyes": {
+"Eyes": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://demo/materials/eyes_instance.tres",
 "use_external/path": "uid://dvexhp8y6xh6l"
-},
-"logo_head": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://demo/materials/head.tres",
-"use_external/path": "uid://bpvrto0kurosn"
-},
-"tester": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://demo/materials/vertex_color.tres",
-"use_external/path": "uid://bsava25irrlk1"
 }
 },
 "meshes": {
-"godot_ball_MSH_GodotBall": {
+"Combined_robot": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://demo/models/godot_ball.res",
-"save_to_file/path": "uid://btydvpp0agbfj"
+"save_to_file/fallback_path": "res://demo/models/godot_robot.res",
+"save_to_file/path": "uid://cf0b7h0w8mb73"
 }
 }
 }
 multimesh/deduplicate_meshes=true
 gltf/naming_version=2
-gltf/embedded_image_handling=1
-gltf/texture_map_mode=0
+gltf/embedded_image_handling=3
+gltf/texture_map_mode=1

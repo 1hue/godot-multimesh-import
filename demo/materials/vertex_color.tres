@@ -5,4 +5,4 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_w4n8c")
-shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo = Color(0.8, 0.8, 0.8, 1)

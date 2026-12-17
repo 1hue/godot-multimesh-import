@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2026 1hue
 # SPDX-License-Identifier: MIT
 
+@tool
 class_name CameraRig
 extends Node3D
 
 @export var targets: Array[MultiMeshInstance3D]
-@export var bounds: AABB
+@export var bounds: VisualInstance3D
 
 @export_range(0.1, 30.0, 0.1, "or_greater") var smoothing := 12.0
 
@@ -31,14 +32,18 @@ extends Node3D
 @export_range(0.0, 5.0, 0.01, "or_greater") var move_speed := 1.0
 
 @export_group("Zoom")
+@export_range(0.1, 500.0, 0.01, "or_greater", "suffix:m") var camera_distance: float:
+	get: return camera.position.z if camera else 0.0
+	set(distance):
+		if camera:
+			camera.position.z = distance
 @export var can_zoom := true
 @export_range(0.5, 0.99, 0.01) var zoom_step := 0.9
 @export_range(0.0, 1.0, 0.01, "suffix:×") var min_zoom := 0.0
 @export_range(1.0, 20.0, 0.1, "or_greater", "suffix:×") var max_zoom := 10.0
 
 @onready var arm: Node3D = $Arm
-@onready var camera: Camera3D = $Arm/Camera3D
-@onready var camera_distance: float = camera.position.z
+@onready var default_distance := camera_distance
 @onready var default_elevation: float = -arm.rotation.x
 @onready var elevation := default_elevation
 @onready var wish_elevation := default_elevation
@@ -53,11 +58,19 @@ var zoom := 1.0
 var wish_zoom := 1.0
 var target_index := 0
 
+var camera: Camera3D:
+	get: return get_node_or_null(^"Arm/Camera3D")
+
 var target: MultiMeshInstance3D:
 	get: return targets[target_index] if targets else null
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		set_process(false)
+		set_process_unhandled_input(false)
+		return
+
 	if target:
 		wish_position = target.global_position
 
@@ -75,10 +88,11 @@ func _process(delta: float) -> void:
 
 	if can_move and move_input:
 		var direction := Vector3(move_input.x, 0.0, move_input.y).rotated(Vector3.UP, yaw)
-		wish_position += direction * move_speed * camera_distance * zoom * delta
+		wish_position += direction * move_speed * default_distance * zoom * delta
 
-	if bounds.has_surface():
-		wish_position = wish_position.clamp(bounds.position, bounds.end)
+	if bounds:
+		var limits := bounds.global_transform * bounds.get_aabb()
+		wish_position = wish_position.clamp(limits.position, limits.end)
 
 	global_position = global_position.lerp(wish_position, weight)
 	yaw = lerpf(yaw, wish_yaw, weight)
@@ -86,7 +100,7 @@ func _process(delta: float) -> void:
 	zoom = lerpf(zoom, wish_zoom, weight)
 
 	rotation = Vector3(default_elevation - elevation, yaw, 0.0)
-	camera.position.z = camera_distance * zoom
+	camera_distance = default_distance * zoom
 
 
 func reset_zoom() -> void:
@@ -129,7 +143,7 @@ func pan(screen_position: Vector2) -> void:
 		return
 
 	var offset: Vector3 = grab_point - point
-	wish_position += offset.limit_length(camera_distance * zoom)
+	wish_position += offset.limit_length(default_distance * zoom)
 
 
 func _unhandled_input(event: InputEvent) -> void:

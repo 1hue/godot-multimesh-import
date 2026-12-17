@@ -7,10 +7,10 @@ script = ExtResource("1_li41d")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=650387619]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
-visibility_range_begin = 5.0
-visibility_range_end = 30.0
-pixel_size = 0.025
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+visibility_range_begin = 8.0
+visibility_range_end = 25.0
+pixel_size = 0.018
 billboard = 2
 no_depth_test = true
 outline_modulate = Color(0.20392157, 0.21176471, 0.23137255, 1)
