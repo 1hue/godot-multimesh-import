@@ -2,7 +2,10 @@
 
 The missing `MultiMesh` support for Godot's glTF importer. Seamless GPU Instancing. Get `MultiMeshInstance3D` straight from a `.glb` file.
 
-This effectively adds [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support to Godot.
+Effectively [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support in Godot.
+
+> ![NOTE]
+> This addon was made to align with spec and vanilla Godot approach.
 
 ## What is this and why
 
@@ -34,6 +37,18 @@ Ensure your gltf/glb file contains _instances_ of your mesh, and not actual copi
 Then just import in Godot.
 
 [Demo `.glb`](/demo/gpu_instances.glb) is included.
+
+### How to use demo
+
+The demo showcases various import options like:
+
+- Exporting the MultiMesh resource to file (.glb -> [point_grid.tres](demo/models/point_grid.tres))
+- Remapping CUSTOM attributes
+- How to utilise the data - check [eyes_instance.gdshader](demo/materials/eyes_instance.gdshader) and [robot_body.gdshader](demo/materials/robot_body.gdshader)
+
+Open the project in godot and double click on `demo/models/point_grid.glb` -> `Points` node, to see all the import options.
+
+![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.jpg)
 
 ### Blender guidelines (optional)
 
