@@ -36,8 +36,6 @@ uv1_offset = Vector3(0.375, 0.375, 0)
 [sub_resource type="PlaneMesh" id="PlaneMesh_24tuu"]
 size = Vector2(288, 288)
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_xcefu"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ib1sh"]
 albedo_texture = ExtResource("9_oeqrt")
 metallic = 0.32
@@ -69,11 +67,6 @@ material_override = SubResource("StandardMaterial3D_j5lb4")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_24tuu")
 metadata/_edit_lock_ = true
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Plane" unique_id=338542705]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane/StaticBody3D" unique_id=273980313]
-shape = SubResource("WorldBoundaryShape3D_xcefu")
 
 [node name="InstanceDebugLabels" type="Node3D" parent="." unique_id=1032925483]
 visible = false
