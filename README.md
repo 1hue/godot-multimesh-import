@@ -1,5 +1,7 @@
 # MultiMesh Import
 
+[Demo](https://1hue.dev/demos/godot-multimesh-import)
+
 The missing `MultiMesh` support for Godot's glTF importer. Seamless GPU Instancing. Get `MultiMeshInstance3D` straight from a `.glb` file.
 
 Effectively [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support in Godot.
