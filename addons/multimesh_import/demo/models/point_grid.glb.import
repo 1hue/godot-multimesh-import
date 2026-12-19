@@ -44,9 +44,9 @@ _subresources={
 "meshes": {
 "Collection_Vertex": {
 "generate/lods": 1,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://addons/multimesh_import/demo/test.tres",
-"save_to_file/path": "uid://0qdxerxq50o7"
+"save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
+"save_to_file/path": ""
 }
 },
 "nodes": {
