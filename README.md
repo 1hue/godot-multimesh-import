@@ -67,4 +67,4 @@ In Geometry Nodes or Modifiers, always switch off "realize instances".
 
 ## Credits
 
-- Demo robot: [Godot Robot](https://github.com/1hue/3d-assets) by 1hue, based on the [Godot logo](https://godotengine.org/press/) by Andrea Calabró (CC BY 4.0)
+- Demo model: [Godot Robot](https://github.com/1hue/3d-assets) by 1hue, based on the [Godot logo](https://godotengine.org/press/) by Andrea Calabró (CC BY 4.0)
