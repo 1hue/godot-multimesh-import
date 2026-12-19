@@ -3,7 +3,7 @@
 
 extends Node3D
 
-const LABEL_SCENE: PackedScene = preload("res://demo/instance_debug.tscn")
+const LABEL_SCENE: PackedScene = preload("res://addons/multimesh_import/demo/instance_debug.tscn")
 
 
 func _ready() -> void:

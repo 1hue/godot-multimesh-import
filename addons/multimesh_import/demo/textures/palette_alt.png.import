@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo2iudahk63so"
-path.s3tc="res://.godot/imported/palette_alt.png-4fbafcb48a80c28bc84804d72ab75007.s3tc.ctex"
+path.s3tc="res://.godot/imported/palette_alt.png-cc854b37f5aefde701275f5e2e093b63.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://demo/textures/palette_alt.png"
-dest_files=["res://.godot/imported/palette_alt.png-4fbafcb48a80c28bc84804d72ab75007.s3tc.ctex"]
+source_file="res://addons/multimesh_import/demo/textures/palette_alt.png"
+dest_files=["res://.godot/imported/palette_alt.png-cc854b37f5aefde701275f5e2e093b63.s3tc.ctex"]
 
 [params]
 

@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
-DebugWireframes="*res://demo/debug_wireframes.gd"
+DebugWireframes="*res://addons/multimesh_import/demo/debug_wireframes.gd"
 
 [display]
 

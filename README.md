@@ -38,20 +38,20 @@ Ensure your gltf/glb file contains _instances_ of your mesh, and not actual copi
 
 Then just import in Godot.
 
-[Demo `.glb`](/demo/gpu_instances.glb) is included.
+[Demo `.glb`](addons/multimesh_import/demo/models/point_grid.glb) is included.
 
 > [!TIP]
-> [Instance Shader Parameters](demo/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
+> [Instance Shader Parameters](addons/multimesh_import/demo/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
 
 ### How to use demo
 
 The demo showcases various import options like:
 
-- Exporting the MultiMesh resource to file (.glb -> [point_grid.tres](demo/models/point_grid.tres))
+- Exporting the MultiMesh resource to file (.glb -> [point_grid.tres](addons/multimesh_import/demo/models/point_grid.tres))
 - Remapping CUSTOM attributes
-- How to utilise the data - check [eyes_instance.gdshader](demo/materials/eyes_instance.gdshader) and [robot_body.gdshader](demo/materials/robot_body.gdshader)
+- How to utilise the data - check [eyes_instance.gdshader](addons/multimesh_import/demo/materials/eyes_instance.gdshader) and [robot_body.gdshader](addons/multimesh_import/demo/materials/robot_body.gdshader)
 
-Open the project in godot and double click on `demo/models/point_grid.glb` -> `Points` node, to see all the import options.
+Open the project in godot and double click on `addons/multimesh_import/demo/models/point_grid.glb` -> `Points` node, to see all the import options.
 
 ![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.jpg)
 

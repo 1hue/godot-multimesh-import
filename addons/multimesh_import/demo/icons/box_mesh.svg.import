@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg7nc7vqamgtv"
-path="res://.godot/imported/play.svg-0b03d38951b1d04281cd4ca660e33382.ctex"
+uid="uid://cskh4w5etq15d"
+path="res://.godot/imported/box_mesh.svg-81636faa8d09b33fa2b0846e868867ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://demo/icons/play.svg"
-dest_files=["res://.godot/imported/play.svg-0b03d38951b1d04281cd4ca660e33382.ctex"]
+source_file="res://addons/multimesh_import/demo/icons/box_mesh.svg"
+dest_files=["res://.godot/imported/box_mesh.svg-81636faa8d09b33fa2b0846e868867ae.ctex"]
 
 [params]
 
