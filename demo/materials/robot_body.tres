@@ -1,10 +1,8 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://br27ayn8kdnyx"]
 
 [ext_resource type="Shader" uid="uid://m0t56eltaile" path="res://demo/materials/vertex_color.gdshader" id="1_h3v9t"]
-[ext_resource type="Texture2D" uid="uid://cvqbf0cj2yokl" path="res://demo/textures/palette_alt.png" id="2_ogyie"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_h3v9t")
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/palette = ExtResource("2_ogyie")
+shader_parameter/albedo = Color(0.8, 0.8, 0.8, 1)

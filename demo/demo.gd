@@ -1,26 +1,15 @@
 extends Node3D
 
-const MultiMeshLabel = preload("res://demo/multimesh_label.tscn")
 const WireframeMaterial = preload("res://demo/materials/wireframe.tres")
 
-@export var labels_enabled := true
+@onready var reference_multimesh: MultiMeshInstance3D = $point_grid/Points
+@onready var reference_label: Label3D = %MultiMeshLabel
 
 
 func _ready() -> void:
-	show_labels()
-
-
-func show_labels() -> void:
-	if not labels_enabled:
-		return
-
-	# Show label flat on the ground under each multimesh
-	for multimesh_instance: MultiMeshInstance3D in find_children("*", "MultiMeshInstance3D", true, false):
-		var label: Label3D = MultiMeshLabel.instantiate()
-		label.text = multimesh_instance.name
-		add_child(label, true)
-
-		label.global_position += multimesh_instance.global_position
+	var instance_count := reference_multimesh.multimesh.instance_count
+	var per_side := sqrt(instance_count)
+	reference_label.text = reference_label.text % "%d x %d" % [per_side, per_side]
 
 
 func show_wireframes(enabled: bool) -> void:

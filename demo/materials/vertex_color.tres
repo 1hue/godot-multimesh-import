@@ -1,8 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://bsava25irrlk1"]
-
-[ext_resource type="Shader" uid="uid://m0t56eltaile" path="res://demo/materials/vertex_color.gdshader" id="1_w4n8c"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_w4n8c")
-shader_parameter/albedo = Color(0.8, 0.8, 0.8, 1)

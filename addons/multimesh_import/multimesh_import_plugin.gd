@@ -18,7 +18,31 @@ const SCENE_EXTENSIONS: PackedStringArray = ["glb", "gltf"]
 
 
 func _get_import_options(path: String) -> void:
+	if not uses_gpu_instancing(path):
+		return
+
 	add_import_option(&"multimesh/deduplicate_meshes", true)
+
+
+func uses_gpu_instancing(path: String) -> bool:
+	match path.get_extension().to_lower():
+		"gltf":
+			return GPUInstancingGLTFExtension.EXTENSION_NAME in FileAccess.get_file_as_string(path)
+
+		"glb":
+			var file := FileAccess.open(path, FileAccess.READ)
+
+			if not file:
+				push_warning("Can't read %s: %s" % [path, error_string(FileAccess.get_open_error())])
+				return false
+
+			file.seek(12) # Skip GLB header
+			var json_length := file.get_32() # First glb chunk is always JSON
+			file.seek(20) # Skip chunk type definition (JSON or BIN)
+
+			return GPUInstancingGLTFExtension.EXTENSION_NAME in file.get_buffer(json_length).get_string_from_utf8()
+
+	return false
 
 
 func _get_internal_import_options(category: int) -> void:

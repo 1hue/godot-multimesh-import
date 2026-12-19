@@ -12,7 +12,11 @@ instance uniform bool custom_data_eyes : instance_index(1) = false;
 
 void vertex() {
 	if (custom_data_eyes) {
-		float period = max(INSTANCE_CUSTOM.x, 0.05); // This is the CUSTOM_0 instance attribute
+		/**
+		 * In a multimesh, glTF CUSTOM_0 attribute is available as INSTANCE_CUSTOM. See the multimesh buffer.
+		 * Entries in the buffer are: (Transform, COLOR, CUSTOM_0)[]
+		 */
+		float period = max(INSTANCE_CUSTOM.x, 0.05);
 		COLOR.a = 0.5 - 0.5 * cos(TAU * TIME / period);
 	}
 }

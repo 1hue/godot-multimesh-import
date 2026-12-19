@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2026 1hue
 # SPDX-License-Identifier: MIT
 
-class_name InstanceLabels
 extends Node3D
 
 const LABEL_SCENE: PackedScene = preload("res://demo/instance_debug.tscn")
