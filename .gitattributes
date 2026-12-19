@@ -10,7 +10,8 @@
 
 /.gitattributes export-ignore
 /.gitignore export-ignore
-/.github/** export-ignore
+/.github export-ignore
+/LICENSE
 /README.md export-ignore
 /assets export-ignore
 export_* export-ignore
