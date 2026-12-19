@@ -125,11 +125,9 @@ func read_bytes(state: GLTFState, accessor: GLTFAccessor) -> PackedByteArray:
 		return PackedByteArray()
 
 	var buffer_view: GLTFBufferView = state.get_buffer_views()[accessor.buffer_view]
-	var buffer: PackedByteArray = state.get_buffers()[buffer_view.buffer]
-	var start := buffer_view.byte_offset + accessor.byte_offset
 	var float_count := accessor.count * COMPONENT_COUNTS[accessor.accessor_type]
 
-	return buffer.slice(start, start + float_count * 4)
+	return buffer_view.load_buffer_view_data(state).slice(accessor.byte_offset, accessor.byte_offset + float_count * 4)
 
 
 func _import_post(state: GLTFState, root: Node) -> Error:
@@ -196,7 +194,8 @@ func is_same_surface(surface: int, mesh: ImporterMesh, other_mesh: ImporterMesh,
 	var other_material := other_mesh.get_surface_material(surface)
 	var are_default_materials := material not in gltf_materials and other_material not in gltf_materials
 
-	var is_same_primitive_type := mesh.get_surface_primitive_type(surface) == other_mesh.get_surface_primitive_type(surface)
+	var primitive_type := mesh.get_surface_primitive_type(surface)
+	var is_same_primitive_type := primitive_type == other_mesh.get_surface_primitive_type(surface)
 	var is_same_format := mesh.get_surface_format(surface) == other_mesh.get_surface_format(surface)
 	var is_same_material := material == other_material or are_default_materials
 

@@ -7,6 +7,7 @@ extends EditorScenePostImportPlugin
 
 enum BodyType { STATIC, RIGID, AREA }
 enum ShapeType { SINGLE_CONVEX, TRIMESH, BOX, SPHERE, CYLINDER, CAPSULE, AUTOMATIC }
+enum AxisFlag { X = 1, Y = 2, Z = 4 }
 
 const PRIMITIVE_SHAPE_TYPES: Array[ShapeType] = [ShapeType.BOX, ShapeType.SPHERE, ShapeType.CYLINDER, ShapeType.CAPSULE]
 const DISTANCE_HINT = "0.0,4096.0,0.01,or_greater,suffix:m"
@@ -15,6 +16,7 @@ const LOD_NORMAL_MERGE_ANGLE = 20.0
 const DEFAULT_COLOR_ATTR = "_COLOR_0"
 const DEFAULT_CUSTOM_DATA_ATTR = "_CUSTOM_0"
 const SCENE_EXTENSIONS: PackedStringArray = ["glb", "gltf"]
+const ALL_AXES = AxisFlag.X | AxisFlag.Y | AxisFlag.Z
 
 
 func _get_import_options(path: String) -> void:
@@ -62,15 +64,26 @@ func _get_internal_import_options(category: int) -> void:
 	var color_attr := DEFAULT_COLOR_ATTR if DEFAULT_COLOR_ATTR in attr_names else ""
 	var custom_data_attr := DEFAULT_CUSTOM_DATA_ATTR if DEFAULT_CUSTOM_DATA_ATTR in attr_names else ""
 
+	add_import_option_advanced(TYPE_BOOL, "multimesh_instance/save_to_file/enabled", false, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
+	add_import_option_advanced(TYPE_STRING, "multimesh_instance/save_to_file/path", "", PROPERTY_HINT_SAVE_FILE, "*.res,*.tres,*.multimesh")
 	add_import_option_advanced(TYPE_OBJECT, "multimesh_instance/mesh_override", null, PROPERTY_HINT_RESOURCE_TYPE, "Mesh")
 	add_import_option_advanced(TYPE_INT, "multimesh_instance/physics_interpolation_quality", MultiMesh.INTERP_QUALITY_FAST, PROPERTY_HINT_ENUM, "Fast,High")
+	add_import_option_advanced(TYPE_BOOL, "multimesh_instance/use_colors", true, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
 	add_import_option_advanced(TYPE_STRING, "multimesh_instance/color_attribute", color_attr, attr_hint, ",".join(attr_names) if attr_names else DEFAULT_COLOR_ATTR)
+	add_import_option_advanced(TYPE_BOOL, "multimesh_instance/use_custom_data", true, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
 	add_import_option_advanced(TYPE_STRING, "multimesh_instance/custom_data_attribute", custom_data_attr, attr_hint, ",".join(attr_names) if attr_names else DEFAULT_CUSTOM_DATA_ATTR)
+
+	add_import_option_advanced(TYPE_INT, "multimesh_instance/transform/position/enabled", ALL_AXES, PROPERTY_HINT_FLAGS, "X,Y,Z")
+	add_import_option_advanced(TYPE_VECTOR3, "multimesh_instance/transform/position/offset", Vector3.ZERO, PROPERTY_HINT_NONE, "suffix:m")
+	add_import_option_advanced(TYPE_INT, "multimesh_instance/transform/rotation/enabled", ALL_AXES, PROPERTY_HINT_FLAGS, "X,Y,Z")
+	add_import_option_advanced(TYPE_VECTOR3, "multimesh_instance/transform/rotation/offset", Vector3.ZERO, PROPERTY_HINT_RANGE, "-360,360,0.1,or_less,or_greater,radians_as_degrees")
+	add_import_option_advanced(TYPE_INT, "multimesh_instance/transform/scale/enabled", ALL_AXES, PROPERTY_HINT_FLAGS, "X,Y,Z")
+	add_import_option_advanced(TYPE_VECTOR3, "multimesh_instance/transform/scale/offset", Vector3.ONE, PROPERTY_HINT_LINK)
 
 	add_import_option_advanced(TYPE_BOOL, "generate/physics", false, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
 	add_import_option_advanced(TYPE_BOOL, "physics/per_instance", false)
 	add_import_option_advanced(TYPE_INT, "physics/body_type", BodyType.STATIC, PROPERTY_HINT_ENUM, "StaticBody3D,RigidBody3D,Area3D")
-	add_import_option_advanced(TYPE_INT, "physics/shape_type", ShapeType.AUTOMATIC, PROPERTY_HINT_ENUM, "Single Convex,Trimesh,Box,Sphere,Cylinder,Capsule,Automatic", UPDATE_ON_CHANGE)
+	add_import_option_advanced(TYPE_INT, "physics/shape_type", ShapeType.AUTOMATIC, PROPERTY_HINT_ENUM, "Single Convex (Average),Trimesh (Slow),Box (Fast),Sphere (Fast),Cylinder (Average),Capsule (Fast),Automatic", UPDATE_ON_CHANGE)
 	add_import_option_advanced(TYPE_OBJECT, "physics/physics_material_override", null, PROPERTY_HINT_RESOURCE_TYPE, "PhysicsMaterial")
 	add_import_option_advanced(TYPE_INT, "physics/layer", 1, PROPERTY_HINT_LAYERS_3D_PHYSICS)
 	add_import_option_advanced(TYPE_INT, "physics/mask", 1, PROPERTY_HINT_LAYERS_3D_PHYSICS)
@@ -85,6 +98,14 @@ func _get_internal_import_options(category: int) -> void:
 func _get_internal_option_visibility(category: int, for_animation: bool, option: String) -> Variant:
 	if category != INTERNAL_IMPORT_CATEGORY_NODE:
 		return null
+
+	match option:
+		"multimesh_instance/color_attribute":
+			return get_option_value(&"multimesh_instance/use_colors")
+		"multimesh_instance/custom_data_attribute":
+			return get_option_value(&"multimesh_instance/use_custom_data")
+		"multimesh_instance/save_to_file/path":
+			return get_option_value(&"multimesh_instance/save_to_file/enabled")
 
 	if option.begins_with("physics/"):
 		return get_option_value(&"generate/physics")
@@ -121,26 +142,80 @@ func _internal_process(category: int, base_node: Node, node: Node, resource: Res
 	multimesh_instance.visibility_range_end_margin = get_option_value(&"mesh_instance/visibility_range_end_margin")
 	multimesh_instance.visibility_range_fade_mode = get_option_value(&"mesh_instance/visibility_range_fade_mode")
 	multimesh_instance.cast_shadow = get_option_value(&"mesh_instance/cast_shadow")
-	multimesh_instance.multimesh.physics_interpolation_quality = get_option_value(&"multimesh_instance/physics_interpolation_quality")
+
+	var multimesh := multimesh_instance.multimesh
+	multimesh.physics_interpolation_quality = get_option_value(&"multimesh_instance/physics_interpolation_quality")
 
 	var mesh_override: Mesh = get_option_value(&"multimesh_instance/mesh_override")
 
 	if mesh_override:
-		multimesh_instance.multimesh.mesh = mesh_override
+		multimesh.mesh = mesh_override
 		multimesh_instance.remove_meta(&"importer_mesh")
 
+	edit_instance_transforms(multimesh)
+
 	var attributes: Dictionary = multimesh_instance.get_meta(&"instance_attributes", {})
-	var colors := find_attribute(attributes, get_option_value(&"multimesh_instance/color_attribute"), multimesh_instance)
-	var custom_data := find_attribute(attributes, get_option_value(&"multimesh_instance/custom_data_attribute"), multimesh_instance)
+	var colors := PackedFloat32Array()
+	var custom_data := PackedFloat32Array()
+
+	if get_option_value(&"multimesh_instance/use_colors"):
+		colors = find_attribute(attributes, get_option_value(&"multimesh_instance/color_attribute"), multimesh_instance)
+
+	if get_option_value(&"multimesh_instance/use_custom_data"):
+		custom_data = find_attribute(attributes, get_option_value(&"multimesh_instance/custom_data_attribute"), multimesh_instance)
 
 	if colors or custom_data:
-		fill_instance_data(multimesh_instance.multimesh, colors, custom_data)
+		fill_instance_data(multimesh, colors, custom_data)
 
 	if get_option_value(&"generate/physics"):
 		add_collision(multimesh_instance, base_node)
 
+	if get_option_value(&"multimesh_instance/save_to_file/enabled"):
+		multimesh_instance.set_meta(&"save_path", get_option_value(&"multimesh_instance/save_to_file/path"))
+
+
+func edit_instance_transforms(multimesh: MultiMesh) -> void:
+	var kept_position: int = get_option_value(&"multimesh_instance/transform/position/enabled")
+	var kept_rotation: int = get_option_value(&"multimesh_instance/transform/rotation/enabled")
+	var kept_scale: int = get_option_value(&"multimesh_instance/transform/scale/enabled")
+	var position_offset: Vector3 = get_option_value(&"multimesh_instance/transform/position/offset")
+	var rotation_offset: Vector3 = get_option_value(&"multimesh_instance/transform/rotation/offset")
+	var scale_offset: Vector3 = get_option_value(&"multimesh_instance/transform/scale/offset")
+
+	var are_all_axes_kept := kept_position == ALL_AXES and kept_rotation == ALL_AXES and kept_scale == ALL_AXES
+	var are_offsets_neutral := position_offset.is_zero_approx() and rotation_offset.is_zero_approx()
+	var is_scale_neutral := scale_offset.is_equal_approx(Vector3.ONE)
+
+	if are_all_axes_kept and are_offsets_neutral and is_scale_neutral:
+		return
+
+	for instance in multimesh.instance_count:
+		var transform := multimesh.get_instance_transform(instance)
+		var euler := transform.basis.orthonormalized().get_euler()
+
+		var position := keep_axes(transform.origin, kept_position, Vector3.ZERO) + position_offset
+		var rotation := keep_axes(euler, kept_rotation, Vector3.ZERO) + rotation_offset
+		var scale := keep_axes(transform.basis.get_scale(), kept_scale, Vector3.ONE) * scale_offset
+
+		multimesh.set_instance_transform(instance, Transform3D(Basis.from_euler(rotation).scaled_local(scale), position))
+
+
+func keep_axes(vector: Vector3, kept_axes: int, neutral: Vector3) -> Vector3:
+	if not kept_axes & AxisFlag.X:
+		vector.x = neutral.x
+
+	if not kept_axes & AxisFlag.Y:
+		vector.y = neutral.y
+
+	if not kept_axes & AxisFlag.Z:
+		vector.z = neutral.z
+
+	return vector
+
 
 func _pre_process(scene: Node) -> void:
+	warn_ignored_mesh_settings(scene)
+
 	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
 		if not multimesh_instance.has_meta(&"shared_mesh"):
 			continue
@@ -167,21 +242,64 @@ func _pre_process(scene: Node) -> void:
 		meshes_with_lods.append(importer_mesh)
 
 
+func warn_ignored_mesh_settings(scene: Node) -> void:
+	var subresources: Dictionary = get_option_value(&"_subresources")
+	var mesh_settings: Dictionary = subresources.get("meshes", {})
+	var warned_mesh_ids := PackedStringArray()
+
+	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
+		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh", null)
+
+		if not importer_mesh:
+			continue
+
+		var mesh_id: String = importer_mesh.get_meta(&"import_id", importer_mesh.get_name())
+
+		if mesh_id not in mesh_settings or mesh_id in warned_mesh_ids:
+			continue
+
+		warned_mesh_ids.append(mesh_id)
+		push_warning("Mesh tab settings of %s are ignored - Godot doesn't apply them to MultiMesh meshes" % mesh_id)
+
+
 func _post_process(scene: Node) -> void:
 	clear_cached_multimeshes(scene)
 
 	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
-		if not multimesh_instance.has_meta(&"importer_mesh"):
-			continue
+		if multimesh_instance.has_meta(&"importer_mesh"):
+			assign_built_mesh(multimesh_instance)
 
-		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
-		var mesh := importer_mesh.get_mesh()
+		if multimesh_instance.has_meta(&"save_path"):
+			save_multimesh(multimesh_instance)
 
-		if importer_mesh.has_meta(&"extras"):
-			mesh.set_meta(&"extras", importer_mesh.get_meta(&"extras"))
 
-		multimesh_instance.multimesh.mesh = mesh
-		multimesh_instance.remove_meta(&"importer_mesh")
+func assign_built_mesh(multimesh_instance: MultiMeshInstance3D) -> void:
+	var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
+	var mesh := importer_mesh.get_mesh()
+
+	if importer_mesh.has_meta(&"extras"):
+		mesh.set_meta(&"extras", importer_mesh.get_meta(&"extras"))
+
+	multimesh_instance.multimesh.mesh = mesh
+	multimesh_instance.remove_meta(&"importer_mesh")
+
+
+func save_multimesh(multimesh_instance: MultiMeshInstance3D) -> void:
+	var path: String = multimesh_instance.get_meta(&"save_path")
+	multimesh_instance.remove_meta(&"save_path")
+
+	if path.is_empty():
+		push_warning("No save path set for %s" % multimesh_instance.name)
+		return
+
+	var multimesh := multimesh_instance.multimesh
+	var error := ResourceSaver.save(multimesh, path)
+
+	if error != OK:
+		push_warning("Can't save %s to %s: %s" % [multimesh_instance.name, path, error_string(error)])
+		return
+
+	multimesh.take_over_path(path)
 
 
 # NOTE: Workaround for "Instance count must be 0" errors when reimporting and an open scene has those multimeshes
