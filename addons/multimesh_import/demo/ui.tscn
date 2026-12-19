@@ -8,23 +8,30 @@
 [ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://addons/multimesh_import/demo/icons/pause.svg" id="6_p4w7z"]
 [ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://addons/multimesh_import/demo/icons/box_mesh.svg" id="7_c5m8w"]
 
-[sub_resource type="InputEventAction" id="InputEventAction_r5d3n"]
-action = &"toggle_debug"
+[sub_resource type="InputEventKey" id="InputEventKey_r5d3n"]
+device = -1
+physical_keycode = 72
+
+[sub_resource type="InputEventKey" id="InputEventKey_e2w7h"]
+device = -1
+physical_keycode = 167
 
 [sub_resource type="Shortcut" id="Shortcut_k7p2c"]
-events = [SubResource("InputEventAction_r5d3n")]
+events = [SubResource("InputEventKey_r5d3n"), SubResource("InputEventKey_e2w7h")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_p3z8w"]
-action = &"toggle_gloss"
+[sub_resource type="InputEventKey" id="InputEventKey_p3z8w"]
+device = -1
+physical_keycode = 77
 
 [sub_resource type="Shortcut" id="Shortcut_c9e4r"]
-events = [SubResource("InputEventAction_p3z8w")]
+events = [SubResource("InputEventKey_p3z8w")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_h8v3p"]
-action = &"toggle_wireframe"
+[sub_resource type="InputEventKey" id="InputEventKey_h8v3p"]
+device = -1
+physical_keycode = 70
 
 [sub_resource type="Shortcut" id="Shortcut_m5t9q"]
-events = [SubResource("InputEventAction_h8v3p")]
+events = [SubResource("InputEventKey_h8v3p")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_b6m1t"]
 action = &"ui_left"
@@ -32,11 +39,12 @@ action = &"ui_left"
 [sub_resource type="InputEventAction" id="InputEventAction_x2f9q"]
 action = &"ui_focus_prev"
 
-[sub_resource type="InputEventAction" id="InputEventAction_n8c4j"]
-action = &"prev"
+[sub_resource type="InputEventKey" id="InputEventKey_n8c4j"]
+device = -1
+physical_keycode = 44
 
 [sub_resource type="Shortcut" id="Shortcut_v3h7d"]
-events = [SubResource("InputEventAction_b6m1t"), SubResource("InputEventAction_x2f9q"), SubResource("InputEventAction_n8c4j")]
+events = [SubResource("InputEventAction_b6m1t"), SubResource("InputEventAction_x2f9q"), SubResource("InputEventKey_n8c4j")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_g5w2k"]
 action = &"ui_right"
@@ -44,17 +52,23 @@ action = &"ui_right"
 [sub_resource type="InputEventAction" id="InputEventAction_t7p3r"]
 action = &"ui_focus_next"
 
-[sub_resource type="InputEventAction" id="InputEventAction_q9y6s"]
-action = &"next"
+[sub_resource type="InputEventKey" id="InputEventKey_q9y6s"]
+device = -1
+physical_keycode = 78
+
+[sub_resource type="InputEventKey" id="InputEventKey_y4b8n"]
+device = -1
+physical_keycode = 46
 
 [sub_resource type="Shortcut" id="Shortcut_j4n8x"]
-events = [SubResource("InputEventAction_g5w2k"), SubResource("InputEventAction_t7p3r"), SubResource("InputEventAction_q9y6s")]
+events = [SubResource("InputEventAction_g5w2k"), SubResource("InputEventAction_t7p3r"), SubResource("InputEventKey_q9y6s"), SubResource("InputEventKey_y4b8n")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_d1k5m"]
-action = &"play"
+[sub_resource type="InputEventKey" id="InputEventKey_d1k5m"]
+device = -1
+physical_keycode = 32
 
 [sub_resource type="Shortcut" id="Shortcut_w6r2b"]
-events = [SubResource("InputEventAction_d1k5m")]
+events = [SubResource("InputEventKey_d1k5m")]
 
 [node name="UI" type="CanvasLayer" unique_id=1445664382]
 script = ExtResource("1_t1jar")

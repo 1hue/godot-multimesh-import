@@ -84,7 +84,18 @@ func _process(delta: float) -> void:
 		if auto_return:
 			wish_elevation = lerpf(wish_elevation, default_elevation, 1.0 - exp(-return_speed * delta))
 
-	var move_input := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
+	var move_input := Vector2.ZERO
+
+	if Input.is_physical_key_pressed(KEY_W):
+		move_input += Vector2.UP
+	if Input.is_physical_key_pressed(KEY_S):
+		move_input += Vector2.DOWN
+	if Input.is_physical_key_pressed(KEY_A):
+		move_input += Vector2.LEFT
+	if Input.is_physical_key_pressed(KEY_D):
+		move_input += Vector2.RIGHT
+
+	move_input = move_input.limit_length()
 
 	if can_move and move_input:
 		var direction := Vector3(move_input.x, 0.0, move_input.y).rotated(Vector3.UP, yaw)
