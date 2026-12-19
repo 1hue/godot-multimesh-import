@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://caluq0ueth3c0" path="res://demo/textures/palette_godot.png" id="9_oeqrt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1s6j"]
-sky_top_color = Color(0.6723, 0.73538, 0.83, 1)
-sky_horizon_color = Color(0.8117647, 0.8862745, 1, 1)
-ground_bottom_color = Color(0.8117647, 0.8862745, 1, 1)
-ground_horizon_color = Color(0.8117647, 0.8862745, 1, 1)
+sky_top_color = Color(0.5184, 0.56703997, 0.64, 1)
+sky_horizon_color = Color(0.5294118, 0.6901961, 0.92941177, 1)
+ground_bottom_color = Color(0.2754, 0.30124, 0.34, 1)
+ground_horizon_color = Color(0.5294118, 0.6901961, 0.92941177, 1)
 
 [sub_resource type="Sky" id="Sky_onvmd"]
 sky_material = SubResource("ProceduralSkyMaterial_s1s6j")
@@ -22,6 +22,7 @@ sky_material = SubResource("ProceduralSkyMaterial_s1s6j")
 [sub_resource type="Environment" id="Environment_oeqrt"]
 background_mode = 2
 sky = SubResource("Sky_onvmd")
+tonemap_mode = 3
 ssr_enabled = true
 ssao_enabled = true
 ssil_enabled = true
@@ -55,7 +56,7 @@ shadow_enabled = true
 [node name="Collection" parent="." unique_id=717668377 instance=ExtResource("2_ytiva")]
 unique_name_in_owner = true
 
-[node name="Points" parent="Collection" index="0" unique_id=502604905]
+[node name="Points" parent="Collection" index="0" unique_id=152126434]
 instance_shader_parameters/custom_data_eyes = true
 instance_shader_parameters/use_vertex_color = true
 
