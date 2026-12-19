@@ -65,17 +65,6 @@ Export your model as glTF2.0 with these options:
 
 In Geometry Nodes or Modifiers, always switch off "realize instances".
 
-## Screenshots
+## Credits
 
-<details>
-<summary>View</summary>
-
-![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/overriden.jpg)
-
-![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/colors.jpg)
-
-![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/colors_2.jpg)
-
-![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/killerbots.jpg)
-
-</details>
+- Demo robot: [Godot Robot](https://github.com/1hue/3d-assets) by 1hue, based on the [Godot logo](https://godotengine.org/press/) by Andrea Calabró (CC BY 4.0)

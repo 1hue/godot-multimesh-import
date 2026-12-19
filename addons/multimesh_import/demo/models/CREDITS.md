@@ -1,0 +1,1 @@
+godot_robot.glb, godot_robot.res and godot_robot_lod0.res: [Godot Robot](https://github.com/1hue/3d-assets) by 1hue, based on the [Godot logo](https://godotengine.org/press/) by Andrea Calabró, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
