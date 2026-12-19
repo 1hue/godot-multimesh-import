@@ -41,19 +41,20 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"meshes": {
+"Collection_Vertex": {
+"generate/lods": 1,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://test.tres",
+"save_to_file/path": "uid://0qdxerxq50o7"
+}
+},
 "nodes": {
 "PATH:Points": {
-"multimesh_instance/mesh_override": Resource("uid://cf0b7h0w8mb73", "res://demo/models/godot_robot.res")
-},
-"PATH:PointsColor": {
-"multimesh_instance/mesh_override": Resource("uid://cf0b7h0w8mb73", "res://demo/models/godot_robot.res")
-},
-"PATH:PointsCustom0": {
-"multimesh_instance/color_attribute": "_CUSTOM_1",
-"multimesh_instance/mesh_override": Resource("uid://cf0b7h0w8mb73", "res://demo/models/godot_robot.res")
-},
-"PATH:PointsTransform": {
-"multimesh_instance/mesh_override": Resource("uid://cf0b7h0w8mb73", "res://demo/models/godot_robot.res")
+"multimesh_instance/custom_data_attribute": "_CUSTOM_1",
+"multimesh_instance/mesh_override": Resource("uid://ci1syhg1brrt4", "res://demo/models/godot_robot_lod0.res"),
+"multimesh_instance/save_to_file/enabled": true,
+"multimesh_instance/save_to_file/path": "res://demo/models/point_grid.tres"
 }
 }
 }

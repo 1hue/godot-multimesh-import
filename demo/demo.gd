@@ -1,8 +1,9 @@
 extends Node3D
 
 const WireframeMaterial = preload("res://demo/materials/wireframe.tres")
+const RobotBodyMaterial = preload("res://demo/materials/robot_body.tres")
 
-@onready var reference_multimesh: MultiMeshInstance3D = $point_grid/Points
+@onready var reference_multimesh: MultiMeshInstance3D = $Collection/Points
 @onready var reference_label: Label3D = %MultiMeshLabel
 
 
@@ -15,3 +16,7 @@ func _ready() -> void:
 func show_wireframes(enabled: bool) -> void:
 	for multimesh_instance: MultiMeshInstance3D in find_children("*", "MultiMeshInstance3D", true, false):
 		multimesh_instance.material_override = WireframeMaterial if enabled else null
+
+
+func show_gloss(enabled: bool) -> void:
+	RobotBodyMaterial.set_shader_parameter(&"gloss_enabled", enabled)

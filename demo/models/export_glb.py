@@ -1,8 +1,8 @@
 """
-- Run this instead of the export button under Collection properties > Exporters
-- Blender's glTF exporter writes only instance transforms
-- Adds Geometry Nodes instance attributes starting with _ to EXT_mesh_gpu_instancing, like _COLOR_0
-- Exports every collection that has a glTF exporter, with the path and settings saved there
+Blender's vanilla glTF exporter can only write per-instance transforms, not COLOR or CUSTOM_x.
+But the glTF spec allows custom attributes.
+
+This script exports collections that have a glTF exporter assigned. To use it just add a glTF exporter to your collection and run this .py script from within the Text Editor in Blender.
 """
 
 import json

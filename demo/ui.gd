@@ -5,6 +5,7 @@ signal next_pressed
 signal play_toggled(toggled_on: bool)
 signal debug_toggled(toggled_on: bool)
 signal wireframe_toggled(toggled_on: bool)
+signal gloss_toggled(toggled_on: bool)
 
 @onready var render_info: Label = %RenderInfo
 @onready var render_info_template: String = %RenderInfo.text
@@ -17,6 +18,7 @@ signal wireframe_toggled(toggled_on: bool)
 @onready var button_play: Button = %ButtonPlay
 @onready var button_debug: Button = %ButtonDebug
 @onready var button_wireframe: Button = %ButtonWireframe
+@onready var button_gloss: Button = %ButtonGloss
 
 
 func _ready() -> void:
@@ -26,6 +28,7 @@ func _ready() -> void:
 	button_play.toggled.connect(show_playing)
 	button_debug.toggled.connect(debug_toggled.emit)
 	button_wireframe.toggled.connect(wireframe_toggled.emit)
+	button_gloss.toggled.connect(gloss_toggled.emit)
 
 
 func _process(_delta: float) -> void:

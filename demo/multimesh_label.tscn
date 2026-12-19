@@ -3,8 +3,7 @@
 [node name="MultiMeshLabel" type="Label3D" unique_id=925573774]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.1, 0)
 pixel_size = 0.05
-modulate = Color(0.2904, 0.30162, 0.33, 1)
-outline_modulate = Color(0.6992, 0.72250664, 0.76, 1)
+outline_modulate = Color(0.6512, 0.69412, 0.74, 1)
 text = "Label"
 font_size = 192
 outline_size = 0

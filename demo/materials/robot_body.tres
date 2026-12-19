@@ -1,8 +1,13 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://br27ayn8kdnyx"]
 
-[ext_resource type="Shader" uid="uid://m0t56eltaile" path="res://demo/materials/vertex_color.gdshader" id="1_h3v9t"]
+[ext_resource type="Shader" uid="uid://m0t56eltaile" path="res://demo/materials/robot_body.gdshader" id="1_h3v9t"]
+[ext_resource type="Texture2D" uid="uid://caluq0ueth3c0" path="res://demo/textures/palette_godot.png" id="2_w8r3n"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_h3v9t")
-shader_parameter/albedo = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_w8r3n")
+shader_parameter/gloss_enabled = true
+shader_parameter/metallic = 0.3210000152475
+shader_parameter/roughness = 0.0690000032775
