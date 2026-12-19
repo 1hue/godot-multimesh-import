@@ -4,8 +4,8 @@ The missing `MultiMesh` support for Godot's glTF importer. Seamless GPU Instanci
 
 Effectively [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support in Godot.
 
-> ![NOTE]
-> This addon was made to align with spec and vanilla Godot approach.
+> [!NOTE]
+> This addon was made to conform to spec and align with vanilla.
 
 ## What is this and why
 
@@ -38,6 +38,9 @@ Then just import in Godot.
 
 [Demo `.glb`](/demo/gpu_instances.glb) is included.
 
+> [!TIP]
+> [Instance Shader Parameters](demo/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
+
 ### How to use demo
 
 The demo showcases various import options like:
@@ -67,9 +70,9 @@ In Geometry Nodes or Modifiers, always switch off "realize instances".
 
 ![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/overriden.jpg)
 
-![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/scaled.jpg)
+![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/colors.jpg)
 
-![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/colored.jpg)
+![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/colors_2.jpg)
 
 ![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/killerbots.jpg)
 

@@ -1,6 +1,6 @@
 [gd_resource type="MultiMesh" format=3 uid="uid://d1k0itoosdnhu"]
 
-[ext_resource type="ArrayMesh" uid="uid://ccim017uto2wk" path="res://demo/models/godot_robot_lod0.res" id="1_15p5l"]
+[ext_resource type="ArrayMesh" uid="uid://cf0b7h0w8mb73" path="res://demo/models/godot_robot.res" id="1_15p5l"]
 
 [resource]
 transform_format = 1

@@ -55,7 +55,7 @@ shadow_enabled = true
 [node name="Collection" parent="." unique_id=717668377 instance=ExtResource("2_ytiva")]
 unique_name_in_owner = true
 
-[node name="Points" parent="Collection" index="0" unique_id=135806879]
+[node name="Points" parent="Collection" index="0" unique_id=502604905]
 instance_shader_parameters/custom_data_eyes = true
 instance_shader_parameters/use_vertex_color = true
 
