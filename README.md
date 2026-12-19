@@ -1,6 +1,6 @@
 # MultiMesh Import
 
-The missing `MultiMeshInstance3D` support for Godot's glTF importer. Seamless GPU Instancing.
+The missing `MultiMesh` support for Godot's glTF importer. Seamless GPU Instancing. Get `MultiMeshInstance3D` straight from a `.glb` file.
 
 This effectively adds [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support to Godot.
 
@@ -50,12 +50,12 @@ In Geometry Nodes or Modifiers, always switch off "realize instances".
 <details>
 <summary>View</summary>
 
-![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static_body_importer.png)
+![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/overriden.jpg)
 
-![Screenshot of MultiMesh Importer with StaticBody3D](/assets/static_body_tree.png)
+![Screenshot of MultiMesh Importer with StaticBody3D](/.github/assets/scaled.jpg)
 
-![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid_body_importer.png)
+![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/colored.jpg)
 
-![Screenshot of MultiMesh Importer with RigidBody3D](/assets/rigid_body_tree.png)
+![Screenshot of MultiMesh Importer with RigidBody3D](/.github/assets/killerbots.jpg)
 
 </details>
