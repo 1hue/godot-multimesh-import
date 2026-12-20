@@ -5,5 +5,11 @@
 !/dist/.gdignore
 *.depren
 
+# Miscellaneous crap
+.idea
 blender_assets.cats.txt
-*.blend1
+*.blend1*
+*.zip
+*.kate-swp
+.directory
+.DS_Store
