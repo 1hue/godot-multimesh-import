@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: © 2026 1hue
+# SPDX-License-Identifier: MIT
+
 extends Node3D
 
 const WireframeMaterial = preload("res://addons/multimesh_import/demo/materials/wireframe.tres")
