@@ -67,6 +67,10 @@ Export your model as glTF2.0 with these options:
 - Data -> Scene Graph -> Geometry Nodes Instances
 - Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
 
+> [!WARN]
+>
+> Blender's glTF exporter [can't write](https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/exp/exporter.py#L330) per-instance custom attributes. Use [export_glb.py](addons/multimesh_import/demo/models/export_glb.py) included - simply open it the Text Editor and Run.
+
 > [!TIP]
 >
 > In Geometry Nodes or Modifiers, always switch off "realize instances".
