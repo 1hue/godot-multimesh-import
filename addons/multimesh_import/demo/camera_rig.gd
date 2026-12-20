@@ -5,7 +5,7 @@
 class_name CameraRig
 extends Node3D
 
-@export var targets: Array[MultiMeshInstance3D]
+@export var targets: Array[Node3D]
 @export var bounds: VisualInstance3D
 
 @export_range(0.1, 30.0, 0.1, "or_greater") var smoothing := 12.0
@@ -20,8 +20,8 @@ extends Node3D
 @export_group("Orbit")
 @export var can_orbit := true
 @export_range(0.01, 2.0, 0.01, "or_greater", "radians_as_degrees", "suffix:°/px") var sensitivity := deg_to_rad(0.25)
-@export_range(0.0, 90.0, 0.1, "radians_as_degrees") var min_elevation := 0.0
-@export_range(0.0, 90.0, 0.1, "radians_as_degrees") var max_elevation := deg_to_rad(89.0)
+@export_range(-90.0, 90.0, 0.1, "radians_as_degrees") var min_elevation := 0.0
+@export_range(-90.0, 90.0, 0.1, "radians_as_degrees") var max_elevation := deg_to_rad(89.0)
 
 @export_group("Pan")
 @export var can_pan := true
@@ -61,7 +61,7 @@ var target_index := 0
 var camera: Camera3D:
 	get: return get_node_or_null(^"Arm/Camera3D")
 
-var target: MultiMeshInstance3D:
+var target: Node3D:
 	get: return targets[target_index] if targets else null
 
 
