@@ -43,6 +43,7 @@ extends Node3D
 @export_range(1.0, 20.0, 0.1, "or_greater", "suffix:×") var max_zoom := 10.0
 
 @onready var arm: Node3D = $Arm
+@onready var camera: Camera3D = %Camera3D
 @onready var default_distance := camera_distance
 @onready var default_elevation: float = -arm.rotation.x
 @onready var elevation := default_elevation
@@ -57,9 +58,6 @@ var wish_yaw := 0.0
 var zoom := 1.0
 var wish_zoom := 1.0
 var target_index := 0
-
-var camera: Camera3D:
-	get: return get_node_or_null(^"Arm/Camera3D")
 
 var target: Node3D:
 	get: return targets[target_index] if targets else null
