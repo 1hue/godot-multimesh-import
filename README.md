@@ -37,7 +37,7 @@ Get `MultiMeshInstance3D` straight from a `.glb` file.
 
 ## How to use
 
-Ensure your gltf/glb file contains _instances_ of your mesh, and not actual copies.
+Ensure your glTF/glb file uses `EXT_mesh_gpu_instancing`. One mesh with a list of instance transforms, rather than copies of the mesh.
 
 Then just import in Godot.
 
@@ -47,18 +47,6 @@ Demo [`point_grid.glb`](addons/multimesh_import/demo/models/point_grid.glb) is i
 >
 > [Instance Shader Parameters](addons/multimesh_import/demo/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
 
-### How to use demo
-
-The demo showcases various import options like:
-
-- Exporting the MultiMesh resource to file (.glb -> [point_grid.tres](addons/multimesh_import/demo/models/point_grid.tres))
-- Remapping CUSTOM attributes
-- How to utilise the data - check [eyes_instance.gdshader](addons/multimesh_import/demo/materials/eyes_instance.gdshader) and [robot_body.gdshader](addons/multimesh_import/demo/materials/robot_body.gdshader)
-
-Open the project in godot and double click on `addons/multimesh_import/demo/models/point_grid.glb` -> `Points` node, to see all the import options.
-
-![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.webp)
-
 ### Blender guidelines (optional)
 
 Export your model as glTF2.0 with these options:
@@ -67,13 +55,25 @@ Export your model as glTF2.0 with these options:
 - Data -> Scene Graph -> Geometry Nodes Instances
 - Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
 
-> [!WARNING]
+> [!IMPORTANT]
 >
-> Blender's glTF exporter [can't write](https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/exp/exporter.py#L330) per-instance custom attributes. Use [export_glb.py](addons/multimesh_import/demo/models/export_glb.py) included - simply open it the Text Editor and Run.
+> Blender's glTF exporter [can't write](https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/exp/exporter.py#L330) per-instance custom attributes, only transforms (position, rotation, scale). For colours or custom data, use [`export_glb.py`](addons/multimesh_import/demo/models/export_glb.py) included - simply open it the Text Editor and Run.
 
 > [!IMPORTANT]
 >
 > In Geometry Nodes or Modifiers, always switch off "realize instances".
+
+### How to use demo
+
+The demo showcases various import options like:
+
+- Exporting the MultiMesh resource to file (.glb -> [`point_grid.tres`](addons/multimesh_import/demo/models/point_grid.tres))
+- Remapping CUSTOM attributes
+- How to utilise the data - check [`eyes_instance.gdshader`](addons/multimesh_import/demo/materials/eyes_instance.gdshader) and [`robot_body.gdshader`](addons/multimesh_import/demo/materials/robot_body.gdshader)
+
+Open the project in godot and double click on `addons/multimesh_import/demo/models/point_grid.glb` -> `Points` node, to see all the import options.
+
+![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.webp)
 
 ## Credits
 
