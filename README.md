@@ -2,12 +2,15 @@
 
 [Demo](https://1hue.dev/demos/godot-multimesh-import)
 
-The missing `MultiMesh` support for Godot's glTF importer. Seamless GPU Instancing. Get `MultiMeshInstance3D` straight from a `.glb` file.
+The missing MultiMesh support for Godot's glTF importer. Seamless GPU Instancing.
 
-Effectively [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support in Godot.
+Get `MultiMeshInstance3D` straight from a `.glb` file.
+
+[`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support in Godot.
 
 > [!NOTE]
-> This addon was made to conform to spec and align with vanilla.
+>
+> This addon was made to conform to glTF2.0 spec and align with vanilla Godot.
 
 ## What is this and why
 
@@ -38,9 +41,10 @@ Ensure your gltf/glb file contains _instances_ of your mesh, and not actual copi
 
 Then just import in Godot.
 
-[Demo `.glb`](addons/multimesh_import/demo/models/point_grid.glb) is included.
+Demo [`point_grid.glb`](addons/multimesh_import/demo/models/point_grid.glb) is included.
 
 > [!TIP]
+>
 > [Instance Shader Parameters](addons/multimesh_import/demo/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
 
 ### How to use demo
@@ -53,7 +57,7 @@ The demo showcases various import options like:
 
 Open the project in godot and double click on `addons/multimesh_import/demo/models/point_grid.glb` -> `Points` node, to see all the import options.
 
-![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.jpg)
+![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.webp)
 
 ### Blender guidelines (optional)
 
@@ -63,7 +67,9 @@ Export your model as glTF2.0 with these options:
 - Data -> Scene Graph -> Geometry Nodes Instances
 - Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
 
-In Geometry Nodes or Modifiers, always switch off "realize instances".
+> [!TIP]
+>
+> In Geometry Nodes or Modifiers, always switch off "realize instances".
 
 ## Credits
 
