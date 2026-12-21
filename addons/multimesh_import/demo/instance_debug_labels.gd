@@ -3,6 +3,7 @@
 
 extends Node3D
 
+const InstanceDebug = preload("res://addons/multimesh_import/demo/instance_debug.gd")
 const LABEL_SCENE: PackedScene = preload("res://addons/multimesh_import/demo/instance_debug.tscn")
 
 
