@@ -18,4 +18,4 @@ zip:
 	git archive --format=zip --prefix=$(REPO)-$(BRANCH)/ -o $(REPO)-$(BRANCH).zip HEAD
 
 zip-release:
-	git archive --format=zip -o $(REPO)-v$(VERSION)-store.zip HEAD -- addons
+	git archive --format=zip -o $(REPO)-v$(VERSION)-store.zip HEAD -- addons demo

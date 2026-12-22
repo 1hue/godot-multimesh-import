@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://d4ftwxo7khv2v"]
 
-[ext_resource type="Script" uid="uid://buresd7qtyovb" path="res://addons/multimesh_import/demo/demo.gd" id="1_onvmd"]
-[ext_resource type="PackedScene" uid="uid://bwe6adiaxwvn5" path="res://addons/multimesh_import/demo/multimesh_label.tscn" id="3_s1s6j"]
-[ext_resource type="Texture2D" uid="uid://c5sa6idkonla7" path="res://addons/multimesh_import/demo/textures/texture_08.png" id="4_s1s6j"]
-[ext_resource type="PackedScene" uid="uid://dqridk2jbfvlv" path="res://addons/multimesh_import/demo/ui.tscn" id="4_u10mr"]
-[ext_resource type="PackedScene" uid="uid://r1w7t7yvxju7" path="res://addons/multimesh_import/demo/camera_rig.tscn" id="5_onu7k"]
-[ext_resource type="Script" uid="uid://dcni1514i4vek" path="res://addons/multimesh_import/demo/instance_debug_labels.gd" id="5_s1s6j"]
-[ext_resource type="ArrayMesh" uid="uid://cf0b7h0w8mb73" path="res://addons/multimesh_import/demo/models/godot_robot.res" id="8_onvmd"]
-[ext_resource type="Texture2D" uid="uid://caluq0ueth3c0" path="res://addons/multimesh_import/demo/textures/palette_godot.png" id="9_oeqrt"]
-[ext_resource type="MultiMesh" uid="uid://d1k0itoosdnhu" path="res://addons/multimesh_import/demo/models/point_grid.tres" id="10_r4k2p"]
+[ext_resource type="Script" uid="uid://buresd7qtyovb" path="res://demo/multimesh_import/demo.gd" id="1_onvmd"]
+[ext_resource type="PackedScene" uid="uid://bwe6adiaxwvn5" path="res://demo/multimesh_import/multimesh_label.tscn" id="3_s1s6j"]
+[ext_resource type="Texture2D" uid="uid://c5sa6idkonla7" path="res://demo/multimesh_import/textures/texture_08.png" id="4_s1s6j"]
+[ext_resource type="PackedScene" uid="uid://dqridk2jbfvlv" path="res://demo/multimesh_import/ui.tscn" id="4_u10mr"]
+[ext_resource type="PackedScene" uid="uid://r1w7t7yvxju7" path="res://demo/multimesh_import/camera_rig.tscn" id="5_onu7k"]
+[ext_resource type="Script" uid="uid://dcni1514i4vek" path="res://demo/multimesh_import/instance_debug_labels.gd" id="5_s1s6j"]
+[ext_resource type="ArrayMesh" uid="uid://cf0b7h0w8mb73" path="res://demo/multimesh_import/models/godot_robot.res" id="8_onvmd"]
+[ext_resource type="Texture2D" uid="uid://caluq0ueth3c0" path="res://demo/multimesh_import/textures/palette_godot.png" id="9_oeqrt"]
+[ext_resource type="MultiMesh" uid="uid://d1k0itoosdnhu" path="res://demo/multimesh_import/models/point_grid.tres" id="10_r4k2p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1s6j"]
 sky_top_color = Color(0.5184, 0.56703997, 0.64, 1)

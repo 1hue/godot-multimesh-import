@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://eamdkl8x21ww"
-path="res://.godot/imported/godot_robot.glb-d48325bf75fa2b17caf84cb4568341b9.scn"
+path="res://.godot/imported/godot_robot.glb-bb62c2bf80850d1379c09bd4f7a6558f.scn"
 
 [deps]
 
-source_file="res://addons/multimesh_import/demo/models/godot_robot.glb"
-dest_files=["res://.godot/imported/godot_robot.glb-d48325bf75fa2b17caf84cb4568341b9.scn"]
+source_file="res://demo/multimesh_import/models/godot_robot.glb"
+dest_files=["res://.godot/imported/godot_robot.glb-bb62c2bf80850d1379c09bd4f7a6558f.scn"]
 
 [params]
 
@@ -44,12 +44,12 @@ _subresources={
 "materials": {
 "Body": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://addons/multimesh_import/demo/materials/robot_body.tres",
+"use_external/fallback_path": "res://demo/multimesh_import/materials/robot_body.tres",
 "use_external/path": "uid://br27ayn8kdnyx"
 },
 "Eyes": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://addons/multimesh_import/demo/materials/eyes_instance.tres",
+"use_external/fallback_path": "res://demo/multimesh_import/materials/eyes_instance.tres",
 "use_external/path": "uid://dvexhp8y6xh6l"
 }
 },
@@ -60,7 +60,7 @@ _subresources={
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://addons/multimesh_import/demo/models/godot_robot_lod0.res",
+"save_to_file/fallback_path": "res://demo/multimesh_import/models/godot_robot_lod0.res",
 "save_to_file/path": "uid://ci1syhg1brrt4"
 },
 "GodotRobot_Mesh2": {
@@ -69,7 +69,7 @@ _subresources={
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://addons/multimesh_import/demo/models/godot_robot.res",
+"save_to_file/fallback_path": "res://demo/multimesh_import/models/godot_robot.res",
 "save_to_file/path": "uid://cf0b7h0w8mb73"
 }
 }

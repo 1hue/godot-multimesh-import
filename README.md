@@ -41,11 +41,11 @@ Ensure your glTF/glb file uses `EXT_mesh_gpu_instancing`. One mesh with a list o
 
 Then just import in Godot.
 
-Demo [`point_grid.glb`](addons/multimesh_import/demo/models/point_grid.glb) is included.
+Demo [`point_grid.glb`](demo/multimesh_import/models/point_grid.glb) is included.
 
 > [!TIP]
 >
-> [Instance Shader Parameters](addons/multimesh_import/demo/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
+> [Instance Shader Parameters](demo/multimesh_import/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
 
 ### Blender guidelines (optional)
 
@@ -57,7 +57,7 @@ Export your model as glTF2.0 with these options:
 
 > [!IMPORTANT]
 >
-> Blender's glTF exporter [can't write](https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/exp/exporter.py#L330) per-instance custom attributes, only transforms (position, rotation, scale). For colours or custom data, use [`export_glb.py`](addons/multimesh_import/demo/models/export_glb.py) included - simply open it the Text Editor and Run.
+> Blender's glTF exporter [can't write](https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/exp/exporter.py#L330) per-instance custom attributes, only transforms (position, rotation, scale). For colours or custom data, use [`export_glb.py`](demo/multimesh_import/models/export_glb.py) included - simply open it the Text Editor and Run.
 
 > [!IMPORTANT]
 >
@@ -67,11 +67,11 @@ Export your model as glTF2.0 with these options:
 
 The demo showcases various import options like:
 
-- Exporting the MultiMesh resource to file (.glb -> [`point_grid.tres`](addons/multimesh_import/demo/models/point_grid.tres))
+- Exporting the MultiMesh resource to file (.glb -> [`point_grid.tres`](demo/multimesh_import/models/point_grid.tres))
 - Remapping CUSTOM attributes
-- How to utilise the data - check [`eyes_instance.gdshader`](addons/multimesh_import/demo/materials/eyes_instance.gdshader) and [`robot_body.gdshader`](addons/multimesh_import/demo/materials/robot_body.gdshader)
+- How to utilise the data - check [`eyes_instance.gdshader`](demo/multimesh_import/materials/eyes_instance.gdshader) and [`robot_body.gdshader`](demo/multimesh_import/materials/robot_body.gdshader)
 
-Open the project in godot and double click on `addons/multimesh_import/demo/models/point_grid.glb` -> `Points` node, to see all the import options.
+Open the project in godot and double click on `demo/multimesh_import/models/point_grid.glb` -> `Points` node, to see all the import options.
 
 ![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.webp)
 

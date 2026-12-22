@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bl27s1quqs1mi"]
 
-[ext_resource type="Script" uid="uid://cg107xh1b03mh" path="res://addons/multimesh_import/demo/instance_debug.gd" id="1_li41d"]
+[ext_resource type="Script" uid="uid://cg107xh1b03mh" path="res://demo/multimesh_import/instance_debug.gd" id="1_li41d"]
 
 [node name="InstanceDebug" type="Node3D" unique_id=1929529592]
 script = ExtResource("1_li41d")

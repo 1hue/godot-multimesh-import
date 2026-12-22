@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dvexhp8y6xh6l"]
 
-[ext_resource type="Shader" uid="uid://d0n47oyo65a72" path="res://addons/multimesh_import/demo/materials/eyes_instance.gdshader" id="1_q7m2k"]
+[ext_resource type="Shader" uid="uid://d0n47oyo65a72" path="res://demo/multimesh_import/materials/eyes_instance.gdshader" id="1_q7m2k"]
 
 [resource]
 render_priority = 0

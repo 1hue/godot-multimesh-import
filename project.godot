@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
-CompatibilityWireframe="*res://addons/multimesh_import/demo/compatibility_wireframe.gd"
+CompatibilityWireframe="*res://demo/multimesh_import/compatibility_wireframe.gd"
 
 [display]
 

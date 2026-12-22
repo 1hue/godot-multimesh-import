@@ -3,8 +3,8 @@
 
 extends Node3D
 
-const WireframeMaterial = preload("res://addons/multimesh_import/demo/materials/wireframe.tres")
-const RobotBodyMaterial = preload("res://addons/multimesh_import/demo/materials/robot_body.tres")
+const WireframeMaterial = preload("res://demo/multimesh_import/materials/wireframe.tres")
+const RobotBodyMaterial = preload("res://demo/multimesh_import/materials/robot_body.tres")
 
 @onready var reference_multimesh: MultiMeshInstance3D = $Points
 @onready var reference_label: Label3D = %MultiMeshLabel

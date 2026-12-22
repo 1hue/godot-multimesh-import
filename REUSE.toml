@@ -7,19 +7,19 @@ SPDX-FileCopyrightText = "© 2026 1hue"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "addons/multimesh_import/demo/icons/*.svg"
+path = "demo/multimesh_import/icons/*.svg"
 precedence = "override"
 SPDX-FileCopyrightText = ["2014-present Godot Engine contributors", "2007-2014 Juan Linietsky, Ariel Manzur"]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "addons/multimesh_import/demo/textures/texture_*.png"
+path = "demo/multimesh_import/textures/texture_*.png"
 precedence = "override"
 SPDX-FileCopyrightText = "Kenney (www.kenney.nl)"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = ["addons/multimesh_import/demo/models/godot_robot*.glb", "addons/multimesh_import/demo/models/godot_robot*.res", "addons/multimesh_import/demo/textures/palette_*.png"]
+path = ["demo/multimesh_import/models/godot_robot*.glb", "demo/multimesh_import/models/godot_robot*.res", "demo/multimesh_import/textures/palette_*.png"]
 precedence = "override"
 SPDX-FileCopyrightText = ["© 2026 1hue", "Andrea Calabró (Godot logo)"]
 SPDX-License-Identifier = "CC-BY-4.0"

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1dt1jirl01ac"
-path="res://.godot/imported/page_previous.svg-b430548c728cff79bf11bd7bfdd3b6b4.ctex"
+path="res://.godot/imported/page_previous.svg-dcc32869f415e1766726ea3d9418c379.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/multimesh_import/demo/icons/page_previous.svg"
-dest_files=["res://.godot/imported/page_previous.svg-b430548c728cff79bf11bd7bfdd3b6b4.ctex"]
+source_file="res://demo/multimesh_import/icons/page_previous.svg"
+dest_files=["res://.godot/imported/page_previous.svg-dcc32869f415e1766726ea3d9418c379.ctex"]
 
 [params]
 

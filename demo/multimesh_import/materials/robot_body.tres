@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://br27ayn8kdnyx"]
 
-[ext_resource type="Shader" uid="uid://m0t56eltaile" path="res://addons/multimesh_import/demo/materials/robot_body.gdshader" id="1_h3v9t"]
-[ext_resource type="Texture2D" uid="uid://caluq0ueth3c0" path="res://addons/multimesh_import/demo/textures/palette_godot.png" id="2_w8r3n"]
+[ext_resource type="Shader" uid="uid://m0t56eltaile" path="res://demo/multimesh_import/materials/robot_body.gdshader" id="1_h3v9t"]
+[ext_resource type="Texture2D" uid="uid://caluq0ueth3c0" path="res://demo/multimesh_import/textures/palette_godot.png" id="2_w8r3n"]
 
 [resource]
 render_priority = 0

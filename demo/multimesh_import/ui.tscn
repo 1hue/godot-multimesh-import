@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dqridk2jbfvlv"]
 
-[ext_resource type="Script" uid="uid://jt62rx4c37bn" path="res://addons/multimesh_import/demo/fps_counter.gd" id="1_2bb2w"]
-[ext_resource type="Script" uid="uid://bo1a68xti2vpv" path="res://addons/multimesh_import/demo/ui.gd" id="1_t1jar"]
-[ext_resource type="Texture2D" uid="uid://d1dt1jirl01ac" path="res://addons/multimesh_import/demo/icons/page_previous.svg" id="3_w8kq4"]
-[ext_resource type="Texture2D" uid="uid://ba4bvaikwa1cc" path="res://addons/multimesh_import/demo/icons/page_next.svg" id="4_m2xvh"]
-[ext_resource type="Texture2D" uid="uid://cg7nc7vqamgtv" path="res://addons/multimesh_import/demo/icons/play.svg" id="5_t9fj3"]
-[ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://addons/multimesh_import/demo/icons/pause.svg" id="6_p4w7z"]
-[ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://addons/multimesh_import/demo/icons/box_mesh.svg" id="7_c5m8w"]
+[ext_resource type="Script" uid="uid://jt62rx4c37bn" path="res://demo/multimesh_import/fps_counter.gd" id="1_2bb2w"]
+[ext_resource type="Script" uid="uid://bo1a68xti2vpv" path="res://demo/multimesh_import/ui.gd" id="1_t1jar"]
+[ext_resource type="Texture2D" uid="uid://d1dt1jirl01ac" path="res://demo/multimesh_import/icons/page_previous.svg" id="3_w8kq4"]
+[ext_resource type="Texture2D" uid="uid://ba4bvaikwa1cc" path="res://demo/multimesh_import/icons/page_next.svg" id="4_m2xvh"]
+[ext_resource type="Texture2D" uid="uid://cg7nc7vqamgtv" path="res://demo/multimesh_import/icons/play.svg" id="5_t9fj3"]
+[ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://demo/multimesh_import/icons/pause.svg" id="6_p4w7z"]
+[ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://demo/multimesh_import/icons/box_mesh.svg" id="7_c5m8w"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_r5d3n"]
 device = -1

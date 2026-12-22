@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cskh4w5etq15d"
-path="res://.godot/imported/box_mesh.svg-81636faa8d09b33fa2b0846e868867ae.ctex"
+uid="uid://caluq0ueth3c0"
+path.s3tc="res://.godot/imported/palette_godot.png-5b5dcc83597f10381dd480df3c44976d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://addons/multimesh_import/demo/icons/box_mesh.svg"
-dest_files=["res://.godot/imported/box_mesh.svg-81636faa8d09b33fa2b0846e868867ae.ctex"]
+source_file="res://demo/multimesh_import/textures/palette_godot.png"
+dest_files=["res://.godot/imported/palette_godot.png-5b5dcc83597f10381dd480df3c44976d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -24,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -40,7 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
-svg/scale=4.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
+detect_3d/compress_to=0

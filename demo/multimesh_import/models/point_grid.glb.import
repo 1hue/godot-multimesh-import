@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cpx05hq44cmsv"
-path="res://.godot/imported/point_grid.glb-0585b10a63b71e8b27eeec1a6cfdd5e6.scn"
+path="res://.godot/imported/point_grid.glb-b39400585bbf30cf0b70534b149fc340.scn"
 
 [deps]
 
-source_file="res://addons/multimesh_import/demo/models/point_grid.glb"
-dest_files=["res://.godot/imported/point_grid.glb-0585b10a63b71e8b27eeec1a6cfdd5e6.scn"]
+source_file="res://demo/multimesh_import/models/point_grid.glb"
+dest_files=["res://.godot/imported/point_grid.glb-b39400585bbf30cf0b70534b149fc340.scn"]
 
 [params]
 
@@ -52,9 +52,9 @@ _subresources={
 "nodes": {
 "PATH:Points": {
 "multimesh_instance/custom_data_attribute": "_CUSTOM_1",
-"multimesh_instance/mesh_override": Resource("uid://cf0b7h0w8mb73", "res://addons/multimesh_import/demo/models/godot_robot.res"),
+"multimesh_instance/mesh_override": Resource("uid://cf0b7h0w8mb73", "res://demo/multimesh_import/models/godot_robot.res"),
 "multimesh_instance/save_to_file/enabled": true,
-"multimesh_instance/save_to_file/path": "res://addons/multimesh_import/demo/models/point_grid.tres"
+"multimesh_instance/save_to_file/path": "res://demo/multimesh_import/models/point_grid.tres"
 }
 }
 }
