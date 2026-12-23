@@ -8,6 +8,7 @@ extends EditorScenePostImportPlugin
 enum BodyType { STATIC, RIGID, AREA }
 enum ShapeType { SINGLE_CONVEX, TRIMESH, BOX, SPHERE, CYLINDER, CAPSULE, AUTOMATIC }
 enum AxisFlag { X = 1, Y = 2, Z = 4 }
+enum ResetFlag { POSITION = 1, ROTATION = 2, SCALE = 4 }
 
 const PRIMITIVE_SHAPE_TYPES: Array[ShapeType] = [ShapeType.BOX, ShapeType.SPHERE, ShapeType.CYLINDER, ShapeType.CAPSULE]
 const DISTANCE_HINT = "0.0,4096.0,0.01,or_greater,suffix:m"
@@ -16,6 +17,12 @@ const DEFAULT_COLOR_ATTR = "_COLOR_0"
 const DEFAULT_CUSTOM_DATA_ATTR = "_CUSTOM_0"
 const SCENE_EXTENSIONS: PackedStringArray = ["glb", "gltf"]
 const ALL_AXES = AxisFlag.X | AxisFlag.Y | AxisFlag.Z
+const NODE_CATEGORIES: PackedInt32Array = [
+	INTERNAL_IMPORT_CATEGORY_NODE,
+	INTERNAL_IMPORT_CATEGORY_MESH_3D_NODE,
+	INTERNAL_IMPORT_CATEGORY_ANIMATION_NODE,
+	INTERNAL_IMPORT_CATEGORY_SKELETON_3D_NODE,
+]
 
 # Allows MultiMesh meshes get LODs, materials and Save to File
 var mesh_queue: Node3D
@@ -50,6 +57,11 @@ func uses_gpu_instancing(path: String) -> bool:
 
 
 func _get_internal_import_options(category: int) -> void:
+	if category in NODE_CATEGORIES:
+		add_import_option_advanced(TYPE_BOOL, "node/save_to_file/enabled", false, PROPERTY_HINT_NONE, "", UPDATE_ON_CHANGE)
+		add_import_option_advanced(TYPE_STRING, "node/save_to_file/path", "", PROPERTY_HINT_SAVE_FILE, "*.tscn,*.scn")
+		add_import_option_advanced(TYPE_INT, "node/save_to_file/reset", ResetFlag.POSITION, PROPERTY_HINT_FLAGS, "Position,Rotation,Scale")
+
 	if category != INTERNAL_IMPORT_CATEGORY_NODE:
 		return
 
@@ -98,6 +110,9 @@ func _get_internal_import_options(category: int) -> void:
 
 
 func _get_internal_option_visibility(category: int, for_animation: bool, option: String) -> Variant:
+	if option in ["node/save_to_file/path", "node/save_to_file/reset"]:
+		return get_option_value(&"node/save_to_file/enabled")
+
 	if category != INTERNAL_IMPORT_CATEGORY_NODE:
 		return null
 
@@ -132,7 +147,16 @@ func _get_internal_option_visibility(category: int, for_animation: bool, option:
 
 
 func _internal_process(category: int, base_node: Node, node: Node, resource: Resource) -> void:
-	if category != INTERNAL_IMPORT_CATEGORY_NODE or node is not MultiMeshInstance3D:
+	if category != INTERNAL_IMPORT_CATEGORY_NODE:
+		return
+
+	if get_option_value(&"node/save_to_file/enabled"):
+		node.set_meta(&"scene_file", {
+			path = get_option_value(&"node/save_to_file/path"),
+			reset = get_option_value(&"node/save_to_file/reset"),
+		})
+
+	if node is not MultiMeshInstance3D:
 		return
 
 	var multimesh_instance: MultiMeshInstance3D = node
@@ -157,6 +181,8 @@ func _internal_process(category: int, base_node: Node, node: Node, resource: Res
 	edit_instance_transforms(multimesh)
 
 	var attributes: Dictionary = multimesh_instance.get_meta(&"instance_attributes", {})
+	multimesh_instance.remove_meta(&"instance_attributes")
+
 	var colors := PackedFloat32Array()
 	var custom_data := PackedFloat32Array()
 
@@ -260,6 +286,13 @@ func _post_process(scene: Node) -> void:
 		if multimesh_instance.has_meta(&"save_path"):
 			save_multimesh(multimesh_instance)
 
+	var nodes := scene.find_children("*", "", true, false)
+	nodes.reverse()
+
+	for node in nodes:
+		if node.has_meta(&"scene_file"):
+			save_branch(node)
+
 
 func assign_built_mesh(multimesh_instance: MultiMeshInstance3D) -> void:
 	var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
@@ -272,18 +305,53 @@ func save_multimesh(multimesh_instance: MultiMeshInstance3D) -> void:
 	var path: String = multimesh_instance.get_meta(&"save_path")
 	multimesh_instance.remove_meta(&"save_path")
 
+	save_to_file(multimesh_instance.multimesh, path, multimesh_instance.name)
+
+
+func save_branch(node: Node) -> void:
+	var scene_file: Dictionary = node.get_meta(&"scene_file")
+	node.remove_meta(&"scene_file")
+
+	var branch := node.duplicate()
+
+	for descendant in branch.find_children("*", "", true, false):
+		descendant.owner = branch
+
+	if branch is Node3D:
+		reset_transform(branch, scene_file.reset)
+
+	var packed_scene := PackedScene.new()
+	packed_scene.pack(branch)
+	branch.free()
+
+	save_to_file(packed_scene, scene_file.path, node.name)
+
+
+func reset_transform(node: Node3D, reset_flags: int) -> void:
+	if reset_flags & ResetFlag.POSITION:
+		node.position = Vector3.ZERO
+
+	if reset_flags & ResetFlag.ROTATION:
+		node.rotation = Vector3.ZERO
+
+	if reset_flags & ResetFlag.SCALE:
+		node.scale = Vector3.ONE
+
+
+func save_to_file(resource: Resource, path_or_uid: String, node_name: String) -> void:
+	var path := ResourceUID.ensure_path(path_or_uid)
+
 	if path.is_empty():
-		push_warning("No save path set for %s" % multimesh_instance.name)
+		push_warning("No save path set for %s" % node_name)
 		return
 
-	var multimesh := multimesh_instance.multimesh
-	var error := ResourceSaver.save(multimesh, path)
+	var error := ResourceSaver.save(resource, path)
 
 	if error != OK:
-		push_warning("Can't save %s to %s: %s" % [multimesh_instance.name, path, error_string(error)])
+		push_warning("Can't save %s to %s: %s" % [node_name, path, error_string(error)])
 		return
 
-	multimesh.take_over_path(path)
+	resource.take_over_path(path)
 
 
 # NOTE: Workaround for "Instance count must be 0" errors when reimporting and an open scene has those multimeshes
@@ -427,6 +495,10 @@ func wrap_in_body(multimesh_instance: MultiMeshInstance3D, body: CollisionObject
 	multimesh_instance.replace_by(body)
 	body.transform = multimesh_instance.transform
 	body.owner = base_node
+
+	if multimesh_instance.has_meta(&"scene_file"):
+		body.set_meta(&"scene_file", multimesh_instance.get_meta(&"scene_file"))
+		multimesh_instance.remove_meta(&"scene_file")
 
 	multimesh_instance.transform = Transform3D.IDENTITY
 	multimesh_instance.owner = null
