@@ -12,11 +12,13 @@ enum AxisFlag { X = 1, Y = 2, Z = 4 }
 const PRIMITIVE_SHAPE_TYPES: Array[ShapeType] = [ShapeType.BOX, ShapeType.SPHERE, ShapeType.CYLINDER, ShapeType.CAPSULE]
 const DISTANCE_HINT = "0.0,4096.0,0.01,or_greater,suffix:m"
 const UPDATE_ON_CHANGE = PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_UPDATE_ALL_IF_MODIFIED
-const LOD_NORMAL_MERGE_ANGLE = 20.0
 const DEFAULT_COLOR_ATTR = "_COLOR_0"
 const DEFAULT_CUSTOM_DATA_ATTR = "_CUSTOM_0"
 const SCENE_EXTENSIONS: PackedStringArray = ["glb", "gltf"]
 const ALL_AXES = AxisFlag.X | AxisFlag.Y | AxisFlag.Z
+
+# Allows MultiMesh meshes get LODs, materials and Save to File
+var mesh_queue: Node3D
 
 
 func _get_import_options(path: String) -> void:
@@ -214,56 +216,42 @@ func keep_axes(vector: Vector3, kept_axes: int, neutral: Vector3) -> Vector3:
 
 
 func _pre_process(scene: Node) -> void:
-	warn_ignored_mesh_settings(scene)
+	var multimesh_instances := scene.find_children("*", "MultiMeshInstance3D", true, false)
 
-	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
-		if not multimesh_instance.has_meta(&"shared_mesh"):
-			continue
-
-		var shared_mesh: ImporterMesh = multimesh_instance.get_meta(&"shared_mesh")
-		multimesh_instance.remove_meta(&"shared_mesh")
-
-		if get_option_value(&"multimesh/deduplicate_meshes"):
-			multimesh_instance.set_meta(&"importer_mesh", shared_mesh)
-
-	if not get_option_value(&"meshes/generate_lods"):
+	if not multimesh_instances:
 		return
 
-	var meshes_with_lods := scene.find_children("*", "ImporterMeshInstance3D", true, false).map(
-			func(mesh_instance: ImporterMeshInstance3D): return mesh_instance.mesh)
+	mesh_queue = Node3D.new()
+	scene.add_child(mesh_queue, true)
 
-	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
-		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
+	for multimesh_instance: MultiMeshInstance3D in multimesh_instances:
+		if multimesh_instance.has_meta(&"shared_mesh"):
+			use_shared_mesh(multimesh_instance)
 
-		if importer_mesh in meshes_with_lods:
-			continue
-
-		importer_mesh.generate_lods(LOD_NORMAL_MERGE_ANGLE, 0.0, [])
-		meshes_with_lods.append(importer_mesh)
+		queue_mesh(multimesh_instance.get_meta(&"importer_mesh"))
 
 
-func warn_ignored_mesh_settings(scene: Node) -> void:
-	var subresources: Dictionary = get_option_value(&"_subresources")
-	var mesh_settings: Dictionary = subresources.get("meshes", {})
-	var warned_mesh_ids := PackedStringArray()
+# Allow MultiMesh meshes get LODs, materials and Save to File.
+# Workaround for Godot processing meshes of ImporterMeshInstance3D nodes only.
+func queue_mesh(importer_mesh: ImporterMesh) -> void:
+	var mesh_instance := ImporterMeshInstance3D.new()
+	mesh_instance.mesh = importer_mesh
+	mesh_queue.add_child(mesh_instance, true)
 
-	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
-		var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh", null)
 
-		if not importer_mesh:
-			continue
+func use_shared_mesh(multimesh_instance: MultiMeshInstance3D) -> void:
+	var shared_mesh: ImporterMesh = multimesh_instance.get_meta(&"shared_mesh")
+	multimesh_instance.remove_meta(&"shared_mesh")
 
-		var mesh_id: String = importer_mesh.get_meta(&"import_id", importer_mesh.get_name())
-
-		if mesh_id not in mesh_settings or mesh_id in warned_mesh_ids:
-			continue
-
-		warned_mesh_ids.append(mesh_id)
-		push_warning("Mesh tab settings of %s are ignored - Godot doesn't apply them to MultiMesh meshes" % mesh_id)
+	if get_option_value(&"multimesh/deduplicate_meshes"):
+		multimesh_instance.set_meta(&"importer_mesh", shared_mesh)
 
 
 func _post_process(scene: Node) -> void:
 	clear_cached_multimeshes(scene)
+
+	if mesh_queue:
+		mesh_queue.free()
 
 	for multimesh_instance: MultiMeshInstance3D in scene.find_children("*", "MultiMeshInstance3D", true, false):
 		if multimesh_instance.has_meta(&"importer_mesh"):
@@ -275,12 +263,8 @@ func _post_process(scene: Node) -> void:
 
 func assign_built_mesh(multimesh_instance: MultiMeshInstance3D) -> void:
 	var importer_mesh: ImporterMesh = multimesh_instance.get_meta(&"importer_mesh")
-	var mesh := importer_mesh.get_mesh()
 
-	if importer_mesh.has_meta(&"extras"):
-		mesh.set_meta(&"extras", importer_mesh.get_meta(&"extras"))
-
-	multimesh_instance.multimesh.mesh = mesh
+	multimesh_instance.multimesh.mesh = importer_mesh.get_mesh()
 	multimesh_instance.remove_meta(&"importer_mesh")
 
 
