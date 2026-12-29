@@ -1,6 +1,6 @@
 # MultiMesh Import - [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) for Godot
 
-[Demo](https://1hue.dev/demos/godot-multimesh-import)
+[ [Demo](https://1hue.dev/demos/godot-multimesh-import) ]
 
 **The missing MultiMesh support for Godot's glTF importer. Seamless GPU Instancing.**
 
@@ -49,9 +49,9 @@ Demo [`point_grid.glb`](demo/multimesh_import/models/point_grid.glb) is included
 
 Export your model as glTF2.0 with these options:
 
-- [x] Data -> Scene Graph -> GPU Instancing
-- [x] Data -> Scene Graph -> Geometry Nodes Instances
-- [x] Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
+- [x] _Data_ → _Scene Graph_ → _GPU Instancing_
+- [x] _Data_ → _Scene Graph_ → _Geometry Nodes Instances_
+- [x] _Data_ → _Mesh_ → _Apply Modifiers_ (if using Geometry Nodes)
 
 > [!IMPORTANT]
 >
@@ -65,11 +65,11 @@ Export your model as glTF2.0 with these options:
 
 The demo showcases various import options like:
 
-- Exporting the MultiMesh resource to file (.glb -> [`point_grid.tres`](demo/multimesh_import/models/point_grid.tres))
+- Exporting the MultiMesh resource to file (.glb → [`point_grid.tres`](demo/multimesh_import/models/point_grid.tres))
 - Remapping CUSTOM attributes
 - How to utilise the data - check [`eyes_instance.gdshader`](demo/multimesh_import/materials/eyes_instance.gdshader) and [`robot_body.gdshader`](demo/multimesh_import/materials/robot_body.gdshader)
 
-Open the project in godot and double click on `demo/multimesh_import/models/point_grid.glb` -> `Points` node, to see all the import options.
+Open the project in godot and double click on `demo/multimesh_import/models/point_grid.glb` → `Points` node, to see all the import options.
 
 ![Screenshot of MultiMesh Importer glTF2.0 import options in Godot Editor](/.github/assets/import_options_crop.webp)
 
