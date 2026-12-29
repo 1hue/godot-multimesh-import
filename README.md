@@ -43,15 +43,15 @@ Demo [`point_grid.glb`](demo/multimesh_import/models/point_grid.glb) is included
 
 > [!TIP]
 >
-> [Instance Shader Parameters](demo/multimesh_import/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D. "Instance" here refers to the node, not mesh instance.
+> [Instance Shader Parameters](demo/multimesh_import/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D. "Instance" here refers to the whole node - useful for reusing the same shader material.
 
 ### Blender guidelines (optional)
 
 Export your model as glTF2.0 with these options:
 
-- Data -> Scene Graph -> GPU Instancing
-- Data -> Scene Graph -> Geometry Nodes Instances
-- Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
+- [x] Data -> Scene Graph -> GPU Instancing
+- [x] Data -> Scene Graph -> Geometry Nodes Instances
+- [x] Data -> Mesh -> Apply Modifiers (if using Geometry Nodes)
 
 > [!IMPORTANT]
 >
