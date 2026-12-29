@@ -1,16 +1,10 @@
-# MultiMesh Import
+# MultiMesh Import - [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) for Godot
 
 [Demo](https://1hue.dev/demos/godot-multimesh-import)
 
-The missing MultiMesh support for Godot's glTF importer. Seamless GPU Instancing.
+**The missing MultiMesh support for Godot's glTF importer. Seamless GPU Instancing.**
 
 Get `MultiMeshInstance3D` straight from a `.glb` file.
-
-[`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) support in Godot.
-
-> [!NOTE]
->
-> This addon was made to conform to glTF2.0 spec and align with vanilla Godot.
 
 ## What is this and why
 
@@ -20,19 +14,23 @@ Get `MultiMeshInstance3D` straight from a `.glb` file.
 
 ## Features
 
-- All the vanilla `MeshInstance3D` import options
+- **Looks vanilla, feels vanilla**
+  - Implemented to support the official [`EXT_mesh_gpu_instancing`](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md) spec
+  - Matches Godot's UI language
 
-- Physics-ready
-  - Option to spawn a single physics node or per-instance nodes:
-    - Single `StaticBody3D` - becomes a cheaper StaticCompoundShape
-    - Multiple `RigidBody3D`s - facilitates per-instance physics
+- **Made to fit actual work pipelines**
+  - Overrides for mesh, position, rotation, scale
+  - "Save to file" any node as .tscn and multimesh as .tres - helps organize multiple MultiMeshes in the same .glb (via inherited scenes), so you can author and export once, then mix-and-match multimeshes for combined variants of your model, e.g. `MM_Branches01` + `MM_Leaves01` = `Tree01`, `MM_Branches02` + `MM_Leaves01` = `Tree02`.
 
-- Support for custom attributes
-  - Per-vertex and per-instance `COLOR` and `CUSTOM_0`
-  - Remapping
-  - Note that Godot merges colors, so a shader gets only the final `COLOR` - remap instance color onto `CUSTOM_0`
+- **Physics-ready** - a single physics node for the whole MultiMesh or a node per-instance:
+  - Single `StaticBody3D` - becomes a cheaper StaticCompoundShape
+  - Multiple `RigidBody3D`s - facilitates per-instance physics
 
-- Duplicate mesh mitigation
+- Extensive support for **custom glTF attributes**
+  - Remapping: Choose which glTF attributes fill `COLOR` and `INSTANCE_CUSTOM`
+  - Note that Godot merges vertex and instance color, so a shader gets only the final `COLOR` - remap instance color onto `CUSTOM_0`
+
+- Duplicate mesh mitigation:
   - Same mesh can exist on a `MeshInstance3D` and `MultiMeshInstance3D`
 
 ## How to use
