@@ -43,7 +43,7 @@ Demo [`point_grid.glb`](demo/multimesh_import/models/point_grid.glb) is included
 
 > [!TIP]
 >
-> [Instance Shader Parameters](demo/multimesh_import/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D.
+> [Instance Shader Parameters](demo/multimesh_import/materials/eyes_instance.gdshader#L10) are [accessible in the Inspector](./.github/assets/instance_shader_parameters.jpg) on the MultiMeshInstance3D. "Instance" here refers to the node, not mesh instance.
 
 ### Blender guidelines (optional)
 
