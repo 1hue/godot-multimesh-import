@@ -35,6 +35,8 @@ Get `MultiMeshInstance3D` straight from a `.glb` file.
 
 ## How to use
 
+Install from Asset Store or grab the zip. Only the `addons/*` folder is essential.
+
 Ensure your glTF/glb file uses `EXT_mesh_gpu_instancing`. One mesh with a list of instance transforms, rather than copies of the mesh.
 
 Then just import in Godot.
